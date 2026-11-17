@@ -382,7 +382,9 @@ export default function ArtistJdgmnDetail({mberNo, email, show, onHide, onSaved}
                     )}
 
                     {formData.jdgmnSttusCode === "RCHG" && !isDisabled && (
-                        <Button variant="warning" onClick={() => handleSubmit("REVW")}>재심사 시작</Button>
+                        <Button variant="warning" onClick={() => handleSubmit("REVW")}>
+                            재심사 시작
+                        </Button>
                     )}
                 </div>
             </Modal.Body>

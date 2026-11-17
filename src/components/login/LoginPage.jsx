@@ -3,6 +3,9 @@ import LoginForm from "./LoginForm";
 import atriumImage from "../../assets/atrium-gallery.png";
 import "./LoginPage.css";
 
+/**
+ * 로그인 Page 
+ */
 export default function LoginPage({onLoginSuccess}) {
     return (
         <div>

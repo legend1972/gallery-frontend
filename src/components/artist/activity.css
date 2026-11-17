@@ -750,3 +750,395 @@
         width: auto;
     }
 }
+
+
+/* 이미지 개별 선택 영역 */
+.activity-image-item {
+    position: relative;
+    padding: 8px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background-color: #fff;
+    transition: border-color 0.15s ease;
+}
+
+.activity-image-item.selected {
+    border-color: #7c3aed;
+    background-color: #faf7ff;
+}
+
+/* 이미지 선택 버튼 */
+.activity-image-select-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    min-height: 29px;
+    margin-bottom: 8px;
+    padding: 4px 6px;
+    background: transparent;
+    border: none;
+    color: #555;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.activity-image-select-btn svg {
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.activity-image-item.selected
+.activity-image-select-btn {
+    color: #6d28d9;
+    font-weight: 700;
+}
+
+/* 이미지 삭제 버튼 */
+.activity-image-item .image-delete {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 50%;
+    color: #dc2626;
+    cursor: pointer;
+}
+
+.activity-image-item .image-delete:hover {
+    background: #fee2e2;
+}
+
+/* ==========================================
+   등록된 관련 기관 / 주최
+========================================== */
+
+/* 전체 영역 */
+.artist-activity-modal .activity-org-section {
+    padding: 16px 20px;
+    background-color: #ffffff;
+    border: 1px solid #dce5f0;
+    border-radius: 10px;
+}
+
+/* 기관 목록 */
+.artist-activity-modal .activity-org-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* 기관 개별 항목 */
+.artist-activity-modal .activity-org-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    padding: 16px 4px;
+    border-bottom: 1px solid #e9edf4;
+}
+
+.artist-activity-modal .activity-org-item:first-child {
+    padding-top: 8px;
+}
+
+.artist-activity-modal .activity-org-item:last-child {
+    border-bottom: none;
+    padding-bottom: 8px;
+}
+
+/* 기관 이미지 영역 */
+.artist-activity-modal .activity-org-image-wrap {
+    flex: 0 0 82px;
+    width: 82px;
+    height: 82px;
+    overflow: hidden;
+    border: 1px solid #e1e6ee;
+    border-radius: 8px;
+    background-color: #f8fafc;
+}
+
+.artist-activity-modal .activity-org-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 이미지 없는 경우 */
+.artist-activity-modal .activity-org-no-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    background-color: #f4f5f9;
+    color: #a1a8b7;
+    font-size: 25px;
+}
+
+/* 기관 정보 */
+.artist-activity-modal .activity-org-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 기관명 + 역할 */
+.artist-activity-modal .activity-org-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.artist-activity-modal .activity-org-name {
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.5;
+    color: #222222;
+}
+
+/* 기관 역할 */
+.artist-activity-modal .activity-role-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 11px;
+    background-color: #f8f4ff;
+    border: 1px solid #b99aeb;
+    border-radius: 20px;
+    color: #6427c5;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* 기관 소개 */
+.artist-activity-modal .activity-org-description {
+    margin: 0 0 7px;
+    color: #4b5563;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* 참여 기간 */
+.artist-activity-modal .activity-org-period {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #657da8;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.artist-activity-modal .activity-org-period svg {
+    flex-shrink: 0;
+    font-size: 13px;
+}
+
+/* 수정 / 삭제 버튼 영역 */
+.artist-activity-modal .activity-org-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+/* 수정 버튼 */
+.artist-activity-modal .activity-org-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 98px;
+    height: 34px;
+    padding: 6px 12px;
+    background-color: #ffffff;
+    border: 1px solid #dce5f0;
+    border-radius: 6px;
+    color: #343434;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.artist-activity-modal .activity-org-edit-btn:hover {
+    background-color: #f8f4ff;
+    color: #5b21b6;
+    border-color: #b99aeb;
+}
+
+/* 삭제 버튼 */
+.artist-activity-modal .activity-org-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background-color: #ffffff;
+    border: 1px solid #dce5f0;
+    border-radius: 6px;
+    color: #dc2626;
+    font-size: 15px;
+}
+
+.artist-activity-modal .activity-org-delete-btn:hover {
+    background-color: #fef2f2;
+    border-color: #fca5a5;
+    color: #b91c1c;
+}
+
+/* 기관 데이터 없는 경우 */
+.artist-activity-modal .activity-org-section .activity-empty {
+    padding: 30px 15px;
+    text-align: center;
+    color: #8792a6;
+    font-size: 12px;
+}
+
+/* ==========================================
+   태블릿
+========================================== */
+
+@media (max-width: 991px) {
+    .artist-activity-modal .activity-org-item {
+        gap: 12px;
+    }
+
+    .artist-activity-modal .activity-org-image-wrap {
+        flex-basis: 72px;
+        width: 72px;
+        height: 72px;
+    }
+}
+
+/* ==========================================
+   모바일
+========================================== */
+
+@media (max-width: 767px) {
+    .artist-activity-modal .activity-org-section {
+        padding: 14px 12px;
+    }
+
+    .artist-activity-modal .activity-org-item {
+        display: grid;
+        grid-template-columns: 65px minmax(0, 1fr);
+        gap: 10px;
+        align-items: start;
+        padding: 14px 0;
+    }
+
+    .artist-activity-modal .activity-org-image-wrap {
+        width: 65px;
+        height: 65px;
+    }
+
+    .artist-activity-modal .activity-org-heading {
+        gap: 7px;
+    }
+
+    .artist-activity-modal .activity-org-name {
+        font-size: 13px;
+    }
+
+    .artist-activity-modal .activity-org-description {
+        font-size: 11px;
+    }
+
+    .artist-activity-modal .activity-org-period {
+        font-size: 10px;
+    }
+
+    .artist-activity-modal .activity-org-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    .artist-activity-modal .activity-org-edit-btn {
+        min-width: 90px;
+        height: 32px;
+    }
+
+    .artist-activity-modal .activity-org-delete-btn {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+
+/* ==========================================
+   작품 활동 등록/수정 전체 화면 모달
+========================================== */
+
+.artist-activity-modal.modal {
+    position: fixed !important;
+    inset: 0 !important;
+
+    width: 100vw !important;
+    height: 100dvh !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    background-color: #ffffff !important;
+    /* overflow-x: hidden; */
+    overflow: hidden !important;
+}
+
+/* Modal Dialog */
+.artist-activity-modal .modal-dialog {
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    transform: none !important;
+}
+
+/* Modal Content */
+.artist-activity-modal .modal-content {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100%;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    background-color: #ffffff !important;
+}
+
+/* 실제 스크롤 영역 */
+.artist-activity-modal .modal-body {
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+/* Chrome, Edge, Safari */
+.artist-activity-modal .modal-body::-webkit-scrollbar {
+    display: none;
+}

@@ -4,11 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import api from "../../../api/api";
 import { FiRefreshCw, FiSearch } from "react-icons/fi";
 import ArtistJdgmnDetail from "./ArtistJdgmnDetail";
-// import { useSearchParams } from "react-router-dom";
 
 /**
  * 작가심사관리
- * @returns 
  */
 export default function ArtistJdgmnForm() {
     /********************************************************
@@ -17,6 +15,7 @@ export default function ArtistJdgmnForm() {
     /**
      * 공통코드 및 공통코드 데이터 셋
      */
+    //심사상태 공통코드 관련정보
     const jdgmnSt = useRef("JDGMN_ST");
     const [jdgmnStList, setJdgmnStList] = useState([]);
     
@@ -49,13 +48,6 @@ export default function ArtistJdgmnForm() {
     const [selectedMberNo, setSelectedMberNo] = useState(null); //회원번호
     const [selectedEmail, setSelectedEmail] = useState(null); //이메일주소
     const [showDetailModal, setShowDetailModal] = useState(false); //모달 Show
-
-    /**
-     * 파라미터 처리
-     */
-    // const [searchParams] = useSearchParams();
-    // const queryMberNo = searchParams.get("mberNo");
-    // const queryEmail = searchParams.get("email");
 
     /********************************************************
      * API 호출

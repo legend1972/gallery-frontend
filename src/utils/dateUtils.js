@@ -58,3 +58,30 @@ export const formatTimeReChange = (time) => {
 
     return `${time.substring(0, 2)}${time.substring(3, 5)}00`;
 }
+
+export const formatDate = (value) => {
+    return value ? normalizeDate(value).replaceAll("-", ".") : "";
+}
+
+export const normalizeDate = (value) => {
+    if(!value) return "";
+
+    return String(value).slice(0, 10);
+}
+
+export const formatWeekDay = (value) => {
+    if(!value) return "";
+
+    const date = new Date(`${value}T00:00:00`);
+
+    if(Number.isNaN(date.getTime)) return value;
+
+    const weekDay = ["일", "월", "화", "수", "목", "금", "토"];
+
+    return (
+        `${date.getFullYear()}. ` +
+        `${String(date.getMonth() + 1).padStart(2, "0")}. ` +
+        `${String(date.getDate()).padStart(2, "0")} ` +
+        `(${weekDay[date.getDay()]})`
+    );
+}

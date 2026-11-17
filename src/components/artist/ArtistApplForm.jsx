@@ -16,38 +16,32 @@ import {validateImageFile} from "../../utils/fileUtils";
 
 //bi-person 등은 bootstrap-icons/font/bootstrap-icons.css 에서 지원
 //xs={12}: xs: Extra Small (모바일 크기부터 적용된다는 의미), 12: 한 행(Row) 전체 12칸을 모두 사용한다는 뜻
+/**
+ * 작가등록신청
+ */
 export default function ArtistApplForm() {
-    const navigate = useNavigate();
+    /********************************************************
+     * 변수 선언
+     ********************************************************/
+    /**
+     * 공통코드 및 공통코드 데이터 셋
+     */
+    //활동 공통코드 관련정보
+    const actCode = useRef("ACT");
     const [activityTypeList, setActivityTypeList] = useState([]);
+    
+    //경력구분 공통코드 관련정보
+    const careerSeCode = useRef("CAREER_SE");
     const [careerSeList, setCareerSeList] = useState([]);
-    const [careers, setCareers] = useState([
-        {
-            sn: 1,
-            careerYear: "",
-            careerSeCode: "",
-            careerCn: ""
-        }
-    ]);
-    const [sites, setSites] = useState([
-        {
-            sn: 1,
-            url: "",
-            siteCode: ""
-        }
-    ]);
+    
+    //URL구분 공통코드 관련정보
+    const urlCode = useRef("SITE");
     const [siteList, setSiteList] = useState([]);
 
-    const [writrImageFile, setWritrImageFile] = useState(null); // 기존 작가 프로필 파일 DTO
-    const [writrImageNo, setWritrImageNo] = useState(null); //서버에 이미 저장된 기존 파일 정보
-    const [writrFileNo, setWritrFileNo] = useState(null); //사용자가 이번에 새로 선택한 File 객체
-
-    const [reprsntPrdctImageFile, setReprsntPrdctImageFile] = useState(null); // 기존 대표작품 파일 DTO
-    const [reprsntPrdctImageNo, setReprsntPrdctImageNo] = useState(null); //서버에 이미 저장된 기존 파일 정보
-    const [reprsntPrdctFileNo, setReprsntPrdctFileNo] = useState(null); //사용자가 이번에 새로 선택한 File 객체
-
-    const actCode = useRef("ACT");
-    const careerSeCode = useRef("CAREER_SE");
-    const urlCode = useRef("SITE");
+    /**
+     * 초기화
+     */
+    //각 컨트롤 값 초기화
     const [formData, setFormData] = useState({
         nm: "",
         actCode: "",
@@ -58,29 +52,82 @@ export default function ArtistApplForm() {
         mnfctYear: "",
         prdctDc: ""
     });
+
+    //경력내역 초기화
+    const [careers, setCareers] = useState([
+        {
+            sn: 1,
+            careerYear: "",
+            careerSeCode: "",
+            careerCn: ""
+        }
+    ]);
+
+    //사이트내역 초기화
+    const [sites, setSites] = useState([
+        {
+            sn: 1,
+            url: "",
+            siteCode: ""
+        }
+    ]);
+
+    //작가회원번호 초기화
     const [writrMberNo, setWritrMberNo] = useState("");
+
+    //일반회원번호 초기화
     const [gnrlMberNo, setGnrlMberNo] = useState("");
+
+    //입력 가능 여부 초기화
     const [isDisabled, setIsDisabled] = useState(false);
 
+    //작가 프로필 파일 정보
+    const [writrImageFile, setWritrImageFile] = useState(null); // 기존 작가 프로필 파일 DTO
+    const [writrServerFileNo, setWritrServerFileNo] = useState(null); //서버에 이미 저장된 기존 파일 정보
+    const [writrLocalFileNo, setWritrLocalFileNo] = useState(null); //사용자가 이번에 새로 선택한 File 객체
+
+    //대표작품 파일 정보
+    const [reprsntPrdctImageFile, setReprsntPrdctImageFile] = useState(null); // 기존 대표작품 파일 DTO
+    const [reprsntPrdctImageNo, setReprsntPrdctImageNo] = useState(null); //서버에 이미 저장된 기존 파일 정보
+    const [reprsntPrdctFileNo, setReprsntPrdctFileNo] = useState(null); //사용자가 이번에 새로 선택한 File 객체
+
+    //화면 호출
+    const navigate = useNavigate();
+
     /* mount 할때마다 호출 */
+    /********************************************************
+     * API 호출
+     ********************************************************/
     useEffect(() => {
         const fetchActivityTypeList = async () => {
             try {
+                /**
+                 * 활동유형 공통코드 관련정보, 경력구분 공통코드 관련정보, URL구분 공통코드 관련정보, 작가정보/경력정보/URL정보/작가 프로필 파일 내역/대표 작품 파일 내역 조회
+                 */
                 const [actResponse, careerSeResponse, siteResponse, writrResponse] = await Promise.all([
                     api.get("/codes/" + actCode.current),
                     api.get("/codes/" + careerSeCode.current),
                     api.get("/codes/" + urlCode.current),
                     api.get("/artist/get")]);
                 
+                //각 공통코드 관련정보 세팅
                 setActivityTypeList(actResponse.data?.data ?? []); //활동유형
                 setCareerSeList(careerSeResponse.data?.data ?? []); //경력구분
                 setSiteList(siteResponse.data?.data ?? []); //URL구분
 
+                //사용자 정보
                 const responseData = writrResponse.data.data;
+
+                //작가 신청 이후 작가 심사를 마친 후 조회할 수 있기 때문에 로직이 필요함
                 if(responseData) {
+                    /**
+                     * 작가 정보
+                     */
+                    //사용자의 등록된 작가 정보 조회
                     const writrInfo = responseData.writrInfoOutDto ?? {};
 
-                    // null/undefined가 Form.Control value나 .length에 들어가지 않도록 문자열로 보정한다.
+                    //null/undefined가 Form.Control value나 .length에 들어가지 않도록 문자열로 보정한다.
+                    //작가 정보 세팅
                     setFormData({
                         nm: writrInfo.nm ?? "",
                         actCode: writrInfo.actCode ?? "",
@@ -92,33 +139,51 @@ export default function ArtistApplForm() {
                         prdctDc: writrInfo.prdctDc ?? ""
                     });
                 
+                    /**
+                     * 경력 정보
+                     */
+                    //사용자의 등록된 경력 정보 조회
                     const careerList = responseData.writrCareerOutDtoList ?? [];
+
+                    //경력 정보 세팅
                     setCareers(careerList.length > 0
                             ? careerList
                             : [{sn: 1, careerYear: "", careerSeCode: "", careerCn: ""}]);
 
+                    /**
+                     * URL 정보
+                     */
+                    //사용자의 등록된 URL 정보 조회
                     const urlList = responseData.writrUrlOutDtoList ?? [];
-                        setSites(urlList.length > 0
+
+                    //URL 정보 세팅
+                    setSites(urlList.length > 0
                             ? urlList
                             : [{sn: 1, url: "", siteCode: ""}]);
                     
-                    // setSites(responseData?.writrUrlOutDtoList ?? [{sn: 1, url: "",siteCode: ""}]); //URL정보
-                    // 기존 파일은 DTO 전체를 보관한다. 새 파일(File) state와 섞지 않는다.
+                    //기존 파일은 DTO 전체를 보관한다. 새 파일(File) state와 섞지 않는다.
+                    //작가 프로필 파일 정보 세팅
                     setWritrImageFile(responseData.writrFileDtlsOutDto ?? null);
+                    //대표작품 파일 정보 세팅
                     setReprsntPrdctImageFile(responseData.reprsntPrdctFileDtlsOutDto ?? null);
 
                     // 재조회 직후에는 사용자가 새로 선택한 파일이 없다.
-                    setWritrFileNo(null);
+                    //새로 선택한 File 객체
+                    setWritrLocalFileNo(null);
                     setReprsntPrdctFileNo(null);
 
+                    //작가회원번호: 작가신청 수정 여부 판단하기 위해 필요
                     setWritrMberNo(responseData?.writrInfoOutDto.mberNo ?? ""); //작가회원번호
                     setGnrlMberNo(responseData?.writrInfoOutDto.gnrlMberNo ?? ""); //작가의 일반회원번호
 
-                    setWritrImageNo(responseData?.writrFileDtlsOutDto.fileUrl ?? ""); //예) api/file/파일번호/순서
+                    //저장된 작가 프로필 파일 정보 및 작가 대표작품 파일 정보. 화면에 표시
+                    setWritrServerFileNo(responseData?.writrFileDtlsOutDto.fileUrl ?? ""); //예) api/file/파일번호/순서
                     setReprsntPrdctImageNo(responseData?.reprsntPrdctFileDtlsOutDto.fileUrl ?? ""); //예) api/file/파일번호/순서
 
                     //심사 상태에 따라 화면 수정 불가 처리하도록 처리함.
                     const jdgmnSttusCode = writrInfo.jdgmnSttusCode;
+                    //승인대기와 수정요청인 경우 화면 수정 가능
+                    //"PEND": 승인대기, "RCHG": 수정요청
                     if(jdgmnSttusCode === "PEND" || jdgmnSttusCode === "RCHG" ) {
                         setIsDisabled(false);
                     } else {
@@ -133,17 +198,21 @@ export default function ArtistApplForm() {
         fetchActivityTypeList();
     }, []);
 
-    //작가 프로필 파일 
+    /****************************
+     * 이미지 변경
+     ****************************/
+    //작가 프로필 파일
     const handleWritrFileNo = (e) => {
         const file = e.target.files?.[0];
         if(!file) return;
 
+        //파일 유효성 검사
         if(!validateImageFile(file)) {
             e.target.value = "";
             return;
         }
         
-        setWritrFileNo(file);
+        setWritrLocalFileNo(file);
     };
 
     //대표 작품 파일 
@@ -151,6 +220,7 @@ export default function ArtistApplForm() {
         const file = e.target.files?.[0];
         if(!file) return;
 
+        //파일 유효성 검사
         if(!validateImageFile(file)) {
             e.target.value = "";
             return;
@@ -159,6 +229,9 @@ export default function ArtistApplForm() {
         setReprsntPrdctFileNo(file);
     };
 
+    /****************************
+     * 작가정보 변경
+     ****************************/
     //작가 정보 변경 사항 반영
     const handleChange = (e) => {
         const {name, value} = e.target;
@@ -169,6 +242,9 @@ export default function ArtistApplForm() {
         }));
     };
 
+    /****************************
+     * URL 변경
+     ****************************/
     //작가 URL 변경 반영
     const changeSite = (sn, field, value) => {
         setSites((prev) => prev.map((site) => site.sn === sn ? {
@@ -208,6 +284,9 @@ export default function ArtistApplForm() {
         });
     };
 
+    /****************************
+     * 경력 변경
+     ****************************/
     //작가 경력 변경 반영
     const changeCareer = (sn, field, value) => {
         setCareers((prev) => prev.map((career) => career.sn === sn ? {
@@ -232,7 +311,7 @@ export default function ArtistApplForm() {
         });
     };
 
-    ////작가 경력 추가 반영
+    //작가 경력 추가 반영
     const addCareer = () => {
         setCareers((prev) => {
             const nextSn = prev.length === 0 ? 1 : Math.max(...prev.map((career) => career.sn)) + 1;
@@ -249,6 +328,9 @@ export default function ArtistApplForm() {
         });
     };
 
+    /********************************************************
+     * onSubmit (API 호출)
+     ********************************************************/
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -256,8 +338,7 @@ export default function ArtistApplForm() {
         //writrMberNo 가 없을 때 신규, writrMberNo 가 있을 때 수정
         const isUpdate = Boolean(writrMberNo);
 
-        // console.log("writrImageFile.writrFileNo: ",writrImageFile.writrFileNo);
-
+        //작가정보/경력정보/URL정보/작가 프로필 파일 내역/대표 작품 파일 내역 세팅
         const writrInfoBindingDto = {
             writrInfoInDto: {
                 ...formData,
@@ -270,12 +351,14 @@ export default function ArtistApplForm() {
             writrUrlInDtoList: sites
         };
 
+        //필수 체크
         if(!isUpdate && !reprsntPrdctFileNo) {
             alert("대표 작품 등록하지 않았습니다. 확인히세요.");
             return;
         }
 
-        if(!isUpdate && !writrFileNo) {
+        //필수 체크
+        if(!isUpdate && !writrLocalFileNo) {
             alert("작가 프로필 사진을 등록하지 않았습니다. 확인하세요.");
         }
 
@@ -285,7 +368,8 @@ export default function ArtistApplForm() {
             return;
         }
 
-        if (isUpdate && !writrImageFile && !writrFileNo) {
+        // 수정 화면에서도 기존 파일 자체가 없는 경우는 파일 입력을 요구한다.
+        if (isUpdate && !writrImageFile && !writrLocalFileNo) {
             alert("작가 프로필 사진을 등록하지 않았습니다. 확인하세요.");
             return;
         }
@@ -313,15 +397,21 @@ export default function ArtistApplForm() {
             requestData.append("reprsntPrdctFile", reprsntPrdctFileNo);
         }
 
-        if (writrFileNo) {
-            requestData.append("writrFile", writrFileNo);
+        if (writrLocalFileNo) {
+            requestData.append("writrFile", writrLocalFileNo);
         }
 
         try {
             let response;
             if(isUpdate) {
+                /**
+                 * 작가 등록 변경
+                 */
                 response = await api.put("/artist/change", requestData);
             } else {
+                /**
+                 * 작가 등록 신청
+                 */
                 response = await api.post("/artist/regist", requestData);
             }
             
@@ -334,6 +424,7 @@ export default function ArtistApplForm() {
         }
     };
 
+    //noValidate: HTML <form>의 브라우저 기본 유효성 검사를 비활성화하는 속성
     return (
         <Form noValidate className="application-form" onSubmit={handleSubmit}>
             <fieldset disabled={isDisabled}>
@@ -341,7 +432,7 @@ export default function ArtistApplForm() {
                 <p className="text-secondary mb-0">작가 정보를 입력하시면 관리자 검토 후 승인됩니다.</p>
                 <hr className="my-4 my-lg-5"></hr>
                 <ArtistBasicInfoSection formData={formData} handleChange={handleChange} activityTypeList={activityTypeList} num={1}/>
-                <ArtistProfileImageSection writrImageNo={writrImageNo} writrImageFile={writrImageFile} handleWritrFileNo={handleWritrFileNo} writrFileNo={writrFileNo} num={2}/>
+                <ArtistProfileImageSection writrImageNo={writrServerFileNo} writrImageFile={writrImageFile} handleWritrFileNo={handleWritrFileNo} writrFileNo={writrLocalFileNo} num={2}/>
                 <ArtistReprsntSection reprsntPrdctFileNo={reprsntPrdctFileNo} reprsntPrdctImageNo={reprsntPrdctImageNo} reprsntPrdctImageFile={reprsntPrdctImageFile} handleReprsntPrdctFileNo={handleReprsntPrdctFileNo} formData={formData} handleChange={handleChange} num={3}/>
                 <ArtistCareerSection careers={careers} careerSeList={careerSeList} removeCareer={removeCareer} changeCareer={changeCareer} addCareer={addCareer} num={4}/>
                 <ArtistLinkSection sites={sites} siteList={siteList} changeSite={changeSite} removeSite={removeSite} addSite={addSite} num={5}/>
@@ -431,8 +522,8 @@ export default function ArtistApplForm() {
                                 icon="bi-camera"
                                 title="프로필 사진 업로드"
                                 desc={["JPG, PNG (권장 사이즈: 800x800px 이상)", "최대 5MB"]}
-                                image={writrFileNo} //사용자가 선택한 파일
-                                existingFileUrl={writrImageNo ?? ""} //서버에서 받은 파일 정보 (api/file/파일번호/순번)
+                                image={writrLocalFileNo} //사용자가 선택한 파일
+                                existingFileUrl={writrServerFileNo ?? ""} //서버에서 받은 파일 정보 (api/file/파일번호/순번)
                                 fileNo={writrImageFile?.fileNo ?? ""} //파일번호
                                 onChange={handleWritrFileNo}
                             />

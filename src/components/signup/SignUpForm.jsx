@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import api from "../../api/api";
 import { useNavigate } from "react-router-dom";
 
+//입출력 초기화
 const initialForm = {
     nickname: "", email: "", password: "", passwordConfirm: ""
 };
@@ -15,28 +16,45 @@ const initialAgreements = {
     terms: false, privacy: false, marketing: false, email: false, sms: false
 };
 
+/**
+ * 회원가입
+ */
 export default function SignUpForm() {
+    //각 컨트롤 값 초기화
     const [form, setForm] = useState(initialForm);
     const [agreements, setAgreements] = useState(initialAgreements);
+
+    //api 호출 결과 메시지 초기화
     const [message, setMessage] = useState({type: "", text: ""});
+
     const [emailChecked, setEmailChecked] = useState(false);
+
+    //화면 호출
     const navigate = useNavigate();
 
+    /****************************
+     * 이메일 중복 체크
+     ****************************/
     //이메일 형식 체크 및 중복 체크
     const handleEmailCheck = async () => {
+        //이메일 형식 체크
         if(!/^\S+@\S+\.\S+$/.test(form.email)) {
             setMessage({type:"danger", text:"올바른 이메일 형식을 입력해주세요."});
             return;
         }
 
+        //이메일 세팅
         const mberInfoDto = {
             email: form.email
         };
 
         try {
+            /**
+             * 이메일로 가입한 회원이 있는지 확인
+             */
             const response = await api.post("/member/dplct", mberInfoDto);
             if(response.data.success) {
-                setMessage({type: "success", text: response.data.message});
+                setMessage({type: "success", text: response.data?.message ?? "회원가입 신청 가능합니다."});
             }
         } catch (error) {
             //?. 는 Optional Chaining
@@ -51,14 +69,20 @@ export default function SignUpForm() {
         // setMessage({type: "success", text: "사용 가능한 이메일입니다."})
     };
 
+    /****************************
+     * 패스워드 일치 여부
+     ****************************/
     //패스워드 체크
     const passwordMatched = useMemo(
         () => form.password !== "" && form.password === form.passwordConfirm,
         [form.password, form.passwordConfirm]
     );
 
+    /****************************
+     * 닉네임, 이메일, 비밀번호 변경
+     ****************************/
     //입력 창 변경 확인
-    const handleFieldChange = e=>{
+    const handleFieldChange = (e) =>{
         const {name, value} = e.target;
         setForm(p=>({...p, [name]:value}));
 
@@ -66,8 +90,10 @@ export default function SignUpForm() {
         if(name === "email") setEmailChecked(false);
     };
 
-    //가입 처리
-    const handleSubmit =async e=>{
+    /****************************
+     * 가입 처리
+     ****************************/
+    const handleSubmit = async (e) =>{
         e.preventDefault();
         const valid = /[A-Z]/.test(form.password)&&/[a-z]/.test(form.password)&&/[^A-Za-z0-9]/.test(form.password)&&form.password.length>=8&&form.password.length<=20;
         //필수 입력 체크
@@ -85,6 +111,7 @@ export default function SignUpForm() {
         //필수 약관 동의 여부 체크
         if(!agreements.terms || !agreements.privacy) return setMessage({type: "danger", text: "필수 약관에 동의해주세요."});
 
+        //가입정보 세팅
         const mberInfoInDto = {
             ncnm: form.nickname,
             email: form.email,
@@ -97,6 +124,9 @@ export default function SignUpForm() {
         };
 
         try {
+            /**
+             * 일반 회원 가입
+             */
             const response = await api.post("/member/signup", mberInfoInDto);
             if(response.data.success) {
 //                setMessage({type: "success", text: response.data.message});

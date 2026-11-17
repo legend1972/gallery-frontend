@@ -3,6 +3,9 @@ import SignUpForm from "./SignUpForm";
 import signupImage from "../../assets/signup-gallery.png";
 import "./SignUpPage.css";
 
+/**
+ * 회원가입 Page
+ */
 export default function SignUpPage() {
     return (
     <div>

@@ -5,26 +5,46 @@ import api from "../../api/api";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 
+//입출력 초기화
 const initialForm = {
     email: "", password: ""
 };
 
+/**
+ * 로그인
+ */
 export default function LoginForm({onLoginSuccess}) {
+    /********************************************************
+     * 변수 선언
+     ********************************************************/
+    //각 컨트롤 값 초기화
     const [form, setForm] = useState(initialForm);
+
+    //api 호출 결과 메시지 초기화
     const [message, setMessage] = useState({type: "", text: ""});
+
+    //화면 호출
     const navigate = useNavigate();
 
+    //context의 사용자정보 재조회
     const {fetchUser} = useAuth();
 
+    /****************************
+     * ID 및 패스워드 변경
+     ****************************/
+    //입력 창 변경 확인
     const handleFieldChange = (e) => {
         const {name, value} = e.target;
         setForm(p=>({...p, [name]:value}));
     };
 
-    //로그인 처리
+    /****************************
+     * 로그인 처리
+     ****************************/
     const handleSubmit = async (e) => {
         e.preventDefault();
         
+        //로그인 정보 세팅
         const mberInfoDto = {
             email: form.email,
             secretNo: form.password
@@ -32,6 +52,9 @@ export default function LoginForm({onLoginSuccess}) {
 
         try {
             //React에서 Axios를 사용할 때 프론트와 백엔드 주소가 서로 다르면 withCredentials 설정이 중요
+            /**
+             * 로그인 처리
+             */
             const response = await api.post("/member/login", mberInfoDto);
             if(response.data.success) {
                 /**
@@ -40,8 +63,14 @@ export default function LoginForm({onLoginSuccess}) {
                  */
                 await fetchUser();
 
+                /**
+                 * Router 정보 조회
+                 */
                 await onLoginSuccess();
 
+                /**
+                 * Home 으로 전환
+                 */
                 navigate("/", { replace: true });
             }
             
@@ -51,6 +80,7 @@ export default function LoginForm({onLoginSuccess}) {
         }
     };
 
+    //noValidate: HTML <form>의 브라우저 기본 유효성 검사를 비활성화하는 속성
     return (
         <Form onSubmit={handleSubmit} noValidate>
             <h1 className="h2 fw-bold mb-2">로그인</h1>

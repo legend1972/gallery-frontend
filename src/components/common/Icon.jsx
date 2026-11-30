@@ -44,6 +44,11 @@ const iconMap = {
     Heart: Ic.Heart,
     CalendarEvent: Ic.CalendarEvent,
     PersonCheck: Ic.PersonCheck,
+    BsBrush: Bs.BsBrush,
+    BsDroplet: Bs.BsDroplet,
+    BsPencil: Bs.BsPencil,
+    BsGrid: Bs.BsGrid,
+    BsThreeDots: Bs.BsThreeDots,
 };
 
 export default function Icon({iconNm, size=22, className=""}) {

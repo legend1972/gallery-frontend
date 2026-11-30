@@ -1,1 +1,1 @@
-export const getCodeNm = (list, code) => list.find((item) => item.code === code)?.codeNm ?? code;
+export const getCodeNm = (list, code) => list.map((item) => item.code === code)?.codeNm ?? code;

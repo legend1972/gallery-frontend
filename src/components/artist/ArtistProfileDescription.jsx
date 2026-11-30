@@ -7,6 +7,7 @@ import ArtistReprsntSection from "./common/ArtistReprsntSection";
 import SectionTitle from "../common/SectionTitle";
 import { useNavigate } from "react-router-dom";
 import {validateImageFile} from "../../utils/fileUtils";
+import ArtistPrdctActRegister from "./ArtistPrdctActRegister";
 
 export default function ArtistProfileDescription({onPrev, onNext}) {
     const [reprsntPrdctImageFile, setReprsntPrdctImageFile] = useState(null); // 기존 대표작품 파일 DTO
@@ -14,6 +15,12 @@ export default function ArtistProfileDescription({onPrev, onNext}) {
     const [reprsntPrdctFileNo, setReprsntPrdctFileNo] = useState(null); //사용자가 이번에 새로 선택한 File 객체
 
     const navigate = useNavigate();
+
+    const [showPrdctAct, setShowPrdctAct] = useState(false);
+
+    const [selectedPrdctActNo, setSelectedPrdctActNo] = useState("");
+    const [selectedPrdctSn, setSelectedPrdctSn] = useState(0);
+    const [selectedMberNo, setSelectedMberNo] = useState("");
 
     const [formData, setFormData] = useState({
         nm: "",
@@ -26,39 +33,39 @@ export default function ArtistProfileDescription({onPrev, onNext}) {
         prdctDc: ""
     });
 
+    const fetchActivityTypeList = async () => {
+        try {
+            const writrResponse = await api.get("/artist/get");
+            
+            const responseData = writrResponse.data.data;
+            if(responseData) {
+                const writrInfo = responseData.writrInfoOutDto ?? {};
+
+                // null/undefined가 Form.Control value나 .length에 들어가지 않도록 문자열로 보정한다.
+                setFormData({
+                    nm: writrInfo.nm ?? "",
+                    actCode: writrInfo.actCode ?? "",
+                    actArea: writrInfo.actArea ?? "",
+                    telno: writrInfo.telno ?? "",
+                    selfIntrcn: writrInfo.selfIntrcn ?? "",
+                    prdctNm: writrInfo.prdctNm ?? "",
+                    mnfctYear: writrInfo.mnfctYear ?? "",
+                    prdctDc: writrInfo.prdctDc ?? ""
+                });
+            
+                setReprsntPrdctImageFile(responseData.reprsntPrdctFileDtlsOutDto ?? null);
+
+                // 재조회 직후에는 사용자가 새로 선택한 파일이 없다.
+                setReprsntPrdctFileNo(null);
+                setReprsntPrdctImageNo(responseData?.reprsntPrdctFileDtlsOutDto.fileUrl ?? ""); //예) api/file/파일번호/순서
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
     /* mount 할때마다 호출 */
     useEffect(() => {
-        const fetchActivityTypeList = async () => {
-            try {
-                const writrResponse = await api.get("/artist/get");
-                
-                const responseData = writrResponse.data.data;
-                if(responseData) {
-                    const writrInfo = responseData.writrInfoOutDto ?? {};
-
-                    // null/undefined가 Form.Control value나 .length에 들어가지 않도록 문자열로 보정한다.
-                    setFormData({
-                        nm: writrInfo.nm ?? "",
-                        actCode: writrInfo.actCode ?? "",
-                        actArea: writrInfo.actArea ?? "",
-                        telno: writrInfo.telno ?? "",
-                        selfIntrcn: writrInfo.selfIntrcn ?? "",
-                        prdctNm: writrInfo.prdctNm ?? "",
-                        mnfctYear: writrInfo.mnfctYear ?? "",
-                        prdctDc: writrInfo.prdctDc ?? ""
-                    });
-                
-                    setReprsntPrdctImageFile(responseData.reprsntPrdctFileDtlsOutDto ?? null);
-
-                    // 재조회 직후에는 사용자가 새로 선택한 파일이 없다.
-                    setReprsntPrdctFileNo(null);
-                    setReprsntPrdctImageNo(responseData?.reprsntPrdctFileDtlsOutDto.fileUrl ?? ""); //예) api/file/파일번호/순서
-                }
-            } catch (error) {
-                console.error(error);
-            }
-        };
-
         fetchActivityTypeList();
     }, []);
 
@@ -86,7 +93,10 @@ export default function ArtistProfileDescription({onPrev, onNext}) {
     };
 
     const addPrdctAct = () => {
-        navigate("/artist/prdct/detail");
+        setSelectedPrdctActNo("");
+        setSelectedPrdctSn(0);
+        setSelectedMberNo("");
+        setShowPrdctAct(true);
     };
 
     const handleNext = () => {
@@ -110,6 +120,9 @@ export default function ArtistProfileDescription({onPrev, onNext}) {
                             <SectionTitle icon="bi-palette" number="2. " title="작품 활동(선택)" />
                             <p className="text-secondary mb-0">전시, 수상, 레지던스 등 주요 활동을 입력해주세요.</p>
                         </div>
+                        <div>
+                            
+                        </div>
                         <Button type="button" variant="outline-primary" size="sm" className="add-button" onClick={addPrdctAct}><i className="bi bi-plus-lg me-2"/>활동 추가</Button>
                     </div>
                 </section>
@@ -122,6 +135,15 @@ export default function ArtistProfileDescription({onPrev, onNext}) {
                         다음
                     </Button>
                 </div>
+
+                {showPrdctAct && <ArtistPrdctActRegister
+                    prdctActNo={selectedPrdctActNo}
+                    prdctSn={selectedPrdctSn}
+                    mberNo={selectedMberNo}
+                    show={showPrdctAct}
+                    onHide={()=>{setShowPrdctAct(false)}}
+                    onSaved={fetchActivityTypeList}
+                />}
             </Container>
         </div>
     );

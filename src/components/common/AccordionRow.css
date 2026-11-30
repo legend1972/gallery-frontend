@@ -1,0 +1,72 @@
+/* 아코디언 */
+.awr-accordion {
+  border: 1px solid #e7e6ed;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 5px #1d14300c;
+  margin-top: 9px;
+  padding: 2px 16px;
+}
+
+.awr-accordion-item + .awr-accordion-item {
+  border-top: 1px solid #e8e7ee;
+}
+
+.awr-accordion-trigger {
+  border: 0;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 4px;
+  text-align: left;
+}
+
+.awr-accordion-label {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #25232b;
+}
+
+.awr-accordion-label > svg {
+  font-size: 21px;
+  color: #535368;
+  flex-shrink: 0;
+}
+
+.awr-accordion-chevron {
+  font-size: 18px;
+  color: #525469;
+  transition: transform .18s;
+}
+
+.awr-accordion-chevron.up {
+  transform: rotate(180deg);
+}
+
+.awr-accordion-content {
+  padding: 3px 3px 16px;
+}
+
+.awr-accordion-content textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* 작은 모바일 화면 */
+@media (max-width: 440px) {
+
+  .awr-accordion {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .awr-accordion-label {
+    gap: 10px;
+  }
+
+}

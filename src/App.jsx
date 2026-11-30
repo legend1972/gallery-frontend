@@ -19,6 +19,7 @@ import api from "./api/api";
 import { useAuth } from './context/AuthContext';
 import ArtistPrdctActRegister from './components/artist/ArtistPrdctActRegister';
 import ArtistPrdctActManagePage from './components/artist/ArtistPrdctActManagePage';
+import ArtistPrdctManagePage from './components/artist/ArtistPrdctManagePage';
 
 const componentMap = {
   M0002: FavoriteArtworksPage,
@@ -26,6 +27,7 @@ const componentMap = {
   M0004: ArtistApplPage,
   M0005: ArtistProfileManagePage,
   M0006: ArtistPrdctActManagePage,
+  M0007: ArtistPrdctManagePage,
   M4001: ArtistJdgmnPage,
   M4002: ArtistJdgmnDetailPage,
   M4003: ArtistPrdctActRegister,

@@ -67,7 +67,7 @@ export default function ArtistPrdctActManageForm () {
             setShowDeleteModal(false);
             setSelectedDeleteAct(null);
 
-            prdctActEtcList();
+            getListPrdctAct();
         } catch (error) {
             console.error(error.response?.data?.message ?? "작품활동 및 파일내역 삭제 실패");
         } finally {
@@ -91,7 +91,7 @@ export default function ArtistPrdctActManageForm () {
         setShowPrdctAct(true);
     }
 
-    const prdctActEtcList = async () => {
+    const getListPrdctAct = async () => {
         try {
             const [actTyResponse, prdctActResponse] = await Promise.all([
                 api.get("/codes/" + actTy.current),
@@ -111,7 +111,7 @@ export default function ArtistPrdctActManageForm () {
     };
 
     useEffect(() => {
-        prdctActEtcList();
+        getListPrdctAct();
     }, []);
 
     // 전체 건수 및 정렬
@@ -272,7 +272,7 @@ export default function ArtistPrdctActManageForm () {
                         mberNo={selectedMberNo}
                         show={showPrdctAct}
                         onHide={()=>{setShowPrdctAct(false)}}
-                        onSaved={prdctActEtcList}
+                        onSaved={getListPrdctAct}
                     />}
                     <Modal
                         show={showDeleteModal}

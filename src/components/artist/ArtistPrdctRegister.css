@@ -1,0 +1,808 @@
+
+/* =========================================
+   ArtistPrdctRegister.css
+   작품 등록 / 수정 모달
+========================================= */
+
+.awr-page {
+    --awr-purple: #4823a8;
+    --awr-soft: #f0eaff;
+    --awr-border: #e1e2e9;
+    --awr-text: #202027;
+    --awr-muted: #7e8190;
+
+    color: var(--awr-text);
+    font-size: 14px;
+}
+
+.awr-page,
+.awr-page * {
+    box-sizing: border-box;
+}
+
+.awr-page button,
+.awr-page input,
+.awr-page textarea,
+.awr-page select {
+    font: inherit;
+}
+
+.awr-page button {
+    cursor: pointer;
+}
+
+.awr-page button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* =========================================
+   모달 전체 레이아웃
+========================================= */
+
+.awr-page.modal {
+    padding: 0 !important;
+}
+
+.awr-page .modal-dialog {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    margin: 0;
+}
+
+.awr-page .modal-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    max-height: 100dvh;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    overflow: hidden;
+    background: #fff;
+}
+
+/* =========================================
+   헤더
+========================================= */
+
+.awr-page .modal-header.awr-header {
+    position: relative;
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 74px;
+    max-width: none;
+    margin: 0;
+    padding: 12px 48px;
+
+    border-bottom: 1px solid #ededf1;
+    background: #fff;
+}
+
+.awr-header-content {
+    text-align: center;
+}
+
+.awr-header .modal-title {
+    margin: 0 0 5px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.awr-header p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--awr-muted);
+}
+
+.awr-page .awr-back {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #24242b;
+    font-size: 24px;
+    text-decoration: none;
+}
+
+/* =========================================
+   본문 스크롤
+========================================= */
+
+.awr-page .modal-body.awr-body {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+
+    padding: 16px;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+
+    /* Firefox */
+    scrollbar-width: none;
+
+    /* 구형 Edge */
+    -ms-overflow-style: none;
+}
+
+/* Chrome, Edge, Safari */
+.awr-page .modal-body.awr-body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.awr-page .awr-form {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 0 20px;
+}
+
+/* =========================================
+   기본 입력 영역
+========================================= */
+
+.awr-main-panel {
+    padding: 18px 16px;
+    border: 1px solid #e7e6ed;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.awr-field {
+    margin-bottom: 20px;
+    row-gap: 8px;
+}
+
+.awr-field:last-child {
+    margin-bottom: 0;
+}
+
+.awr-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.awr-label small {
+    margin-left: 5px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--awr-muted);
+}
+
+.awr-required {
+    margin-left: 3px;
+    color: #f03f42;
+    font-style: normal;
+    font-weight: 700;
+}
+
+.awr-page .awr-form .form-control,
+.awr-page .awr-form .awr-accordion-content input:not([type="radio"]),
+.awr-page .awr-form .awr-accordion-content textarea,
+.awr-page .awr-form .awr-accordion-content select {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 9px 12px;
+
+    border: 1px solid var(--awr-border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--awr-text);
+    outline: 0;
+}
+
+.awr-page .awr-form .form-control:focus,
+.awr-page .awr-form .awr-accordion-content input:focus,
+.awr-page .awr-form .awr-accordion-content textarea:focus,
+.awr-page .awr-form .awr-accordion-content select:focus {
+    border-color: #7843cb;
+    box-shadow: 0 0 0 1px #7843cb;
+}
+
+/* 작품 제목 글자 수 */
+
+.awr-counted-control {
+    position: relative;
+}
+
+.awr-counted-control .form-control {
+    padding-right: 75px;
+}
+
+.awr-counted-control > span {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+
+    font-size: 12px;
+    color: var(--awr-muted);
+    pointer-events: none;
+}
+
+/* =========================================
+   제작 연도 선택 달력
+========================================= */
+
+.awr-year-field {
+    position: relative;
+}
+
+.awr-year-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 43px;
+    padding: 0 12px;
+
+    border: 1px solid #7040ce;
+    border-radius: 8px;
+    background: #fff;
+    color: #241b30;
+    font-weight: 600;
+}
+
+.awr-year-trigger > span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.awr-year-popup {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    z-index: 100;
+
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #e6e2f0;
+    border-radius: 12px;
+    box-shadow: 0 9px 24px #20113027;
+}
+
+.awr-year-title,
+.awr-decade {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.awr-year-title {
+    margin-bottom: 10px;
+}
+
+.awr-icon-button,
+.awr-decade button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    background: #fff;
+}
+
+.awr-decade {
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 12px;
+}
+
+.awr-decade strong {
+    min-width: 95px;
+    text-align: center;
+}
+
+.awr-year-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.awr-year-grid button {
+    min-width: 0;
+    min-height: 37px;
+    border: 1px solid #e5e5eb;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.awr-year-grid button.selected {
+    border-color: #6c45c6;
+    background: #6c45c6;
+    color: #fff;
+}
+
+.awr-current-year {
+    display: block;
+    margin: 12px auto 0;
+    padding: 4px 8px;
+    border: 0;
+    background: transparent;
+    color: var(--awr-purple);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================
+   작품 카테고리
+========================================= */
+
+.awr-category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.awr-category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    min-width: 0;
+    min-height: 68px;
+    padding: 8px 4px;
+
+    border: 1px solid var(--awr-border);
+    border-radius: 8px;
+    background: #fff;
+    color: #383447;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.awr-category svg,
+.awr-category i {
+    font-size: 22px;
+    color: #747288;
+}
+
+.awr-category.selected {
+    background: #f3efff;
+    border-color: #7149d1;
+    color: var(--awr-purple);
+}
+
+.awr-category.selected svg,
+.awr-category.selected i {
+    color: var(--awr-purple);
+}
+
+/* =========================================
+   작품 스타일
+========================================= */
+
+.awr-helper {
+    margin: 5px 0 9px;
+    color: var(--awr-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.awr-subtitle {
+    display: block;
+    margin: 14px 0 9px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.awr-style-chip-list,
+.awr-selected-list,
+.awr-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.awr-style-chip {
+    padding: 6px 12px;
+    border: 1px solid #dcdee7;
+    border-radius: 20px;
+    background: #fff;
+    font-size: 12px;
+}
+
+.awr-style-chip.selected {
+    border-color: #a38ad9;
+    background: var(--awr-soft);
+    color: var(--awr-purple);
+}
+
+.awr-inline-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.awr-inline-input > .form-control,
+.awr-inline-input > input {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.awr-inline-input > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    flex: 0 0 auto;
+    min-width: 70px;
+    height: 40px;
+    padding: 0 12px;
+
+    border: 1px solid #7042c8;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--awr-purple);
+    font-weight: 700;
+}
+
+.awr-selected-title {
+    margin-top: 15px;
+}
+
+.awr-selected-chip,
+.awr-tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--awr-soft);
+    color: var(--awr-purple);
+    font-size: 12px;
+}
+
+/* =========================================
+   아코디언
+========================================= */
+
+.awr-accordion {
+    margin-top: 12px;
+    padding: 2px 16px;
+    border: 1px solid #e7e6ed;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.awr-accordion-item + .awr-accordion-item {
+    border-top: 1px solid #e8e7ee;
+}
+
+.awr-accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    padding: 15px 4px;
+
+    border: 0;
+    background: transparent;
+    text-align: left;
+}
+
+.awr-accordion-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 14px;
+    font-weight: 700;
+    color: #25232b;
+}
+
+.awr-accordion-label > svg {
+    flex-shrink: 0;
+    font-size: 20px;
+    color: #535368;
+}
+
+.awr-accordion-chevron {
+    font-size: 18px;
+    transition: transform .2s;
+}
+
+.awr-accordion-chevron.up {
+    transform: rotate(180deg);
+}
+
+.awr-accordion-content {
+    padding: 4px 4px 16px;
+}
+
+.awr-accordion-content textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.awr-char-count {
+    margin: 5px 0 0;
+    text-align: right;
+    font-size: 11px;
+    color: #858694;
+}
+
+/* =========================================
+   크기 및 기타 정보
+========================================= */
+
+.awr-size-inputs {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.awr-size-inputs input {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.awr-size-inputs select {
+    flex: 0 0 85px;
+    width: 85px;
+}
+
+.awr-size-inputs > span {
+    color: #777;
+}
+
+.awr-other-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.awr-other-grid label,
+.awr-other-long {
+    display: block;
+    font-size: 12px;
+    color: #767887;
+}
+
+.awr-other-grid input,
+.awr-other-long input {
+    margin-top: 7px;
+    font-size: 13px;
+}
+
+.awr-other-long {
+    margin-top: 12px;
+}
+
+/* =========================================
+   공개 설정
+========================================= */
+
+.awr-visibility-options {
+    display: grid;
+    gap: 4px;
+}
+
+.awr-visibility-options label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 4px;
+    cursor: pointer;
+}
+
+.awr-visibility-options input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    accent-color: var(--awr-purple);
+}
+
+.awr-visibility-options span {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.awr-visibility-options small {
+    font-size: 11px;
+    color: var(--awr-muted);
+}
+
+/* =========================================
+   대표 작품 스위치
+========================================= */
+
+.awr-featured {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 4px;
+}
+
+.awr-switch {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 24px;
+    cursor: pointer;
+}
+
+.awr-switch input {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.awr-switch-track {
+    display: block;
+    height: 24px;
+    border-radius: 24px;
+    background: #c5c5cd;
+    transition: background .2s;
+}
+
+.awr-switch-track::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform .2s;
+}
+
+.awr-switch input:checked + .awr-switch-track {
+    background: var(--awr-purple);
+}
+
+.awr-switch input:checked + .awr-switch-track::after {
+    transform: translateX(18px);
+}
+
+/* =========================================
+   안내 문구
+========================================= */
+
+.awr-notice {
+    margin-top: 12px;
+    padding: 12px 10px;
+    border-radius: 8px;
+    background: var(--awr-soft);
+    color: var(--awr-purple);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================
+   하단 Footer
+========================================= */
+
+.awr-page .modal-footer.awr-footer {
+    position: relative;
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 68px;
+    margin: 0;
+    padding: 10px 16px
+        calc(10px + env(safe-area-inset-bottom));
+
+    border-top: 1px solid #e5e5e5;
+    background: #fff;
+    z-index: 10;
+}
+
+.awr-page .awr-footer .btn {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    max-width: 365px;
+    min-height: 44px;
+    margin: 0;
+
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.awr-page .awr-footer .awr-cancel {
+    border: 1px solid var(--awr-purple);
+    background: #fff;
+    color: var(--awr-purple);
+}
+
+.awr-page .awr-footer .awr-submit {
+    border: 1px solid var(--awr-purple);
+    background: var(--awr-purple);
+    color: #fff;
+}
+
+/* =========================================
+   모바일
+========================================= */
+
+@media (max-width: 480px) {
+
+    .awr-page .modal-body.awr-body {
+        padding: 10px;
+    }
+
+    .awr-main-panel {
+        padding: 14px 12px;
+    }
+
+    .awr-category {
+        min-height: 62px;
+        font-size: 11px;
+    }
+
+    .awr-category svg,
+    .awr-category i {
+        font-size: 20px;
+    }
+
+    .awr-style-chip {
+        padding: 6px 10px;
+    }
+
+    .awr-accordion {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .awr-page .modal-footer.awr-footer {
+        gap: 10px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .awr-header .modal-title {
+        font-size: 19px;
+    }
+}

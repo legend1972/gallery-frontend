@@ -1,0 +1,105 @@
+/* 제작 연도 달력 */
+.awr-year-field {
+  position: relative;
+}
+
+.awr-year-trigger {
+  width: 100%;
+  height: 43px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1.5px solid #7040ce;
+  border-radius: 8px;
+  background: #fff;
+  color: #241b30;
+  font-weight: 650;
+}
+
+.awr-year-trigger > span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.awr-year-trigger svg {
+  font-size: 18px;
+}
+
+.awr-year-popup {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: #fff;
+  border: 1px solid #e6e2f0;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 9px 24px #20113027;
+}
+
+.awr-year-title,
+.awr-decade {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.awr-year-title {
+  margin-bottom: 9px;
+}
+
+.awr-icon-button,
+.awr-decade button {
+  border: 0;
+  background: #fff;
+  color: #29252f;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+}
+
+.awr-decade {
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 11px;
+}
+
+.awr-decade strong {
+  min-width: 100px;
+  text-align: center;
+}
+
+.awr-year-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.awr-year-grid button {
+  min-width: 0;
+  min-height: 37px;
+  background: #fff;
+  border: 1px solid #e5e5eb;
+  border-radius: 8px;
+}
+
+.awr-year-grid button.selected {
+  background: #6c45c6;
+  border-color: #6c45c6;
+  color: #fff;
+  font-weight: 700;
+}
+
+.awr-current-year {
+  display: block;
+  margin: 12px auto 0;
+  background: transparent;
+  color: var(--awr-purple);
+  border: 0;
+  font-weight: 600;
+  font-size: 12px;
+}

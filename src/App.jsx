@@ -20,6 +20,13 @@ import { useAuth } from './context/AuthContext';
 import ArtistPrdctActRegister from './components/artist/ArtistPrdctActRegister';
 import ArtistPrdctActManagePage from './components/artist/ArtistPrdctActManagePage';
 import ArtistPrdctManagePage from './components/artist/ArtistPrdctManagePage';
+import ArtistProfile from './components/artist/ArtistProfile';
+import ArtistPrdctAll from './components/artist/ArtistPrdctAll';
+import ArtistPrdctActHistory from './components/artist/ArtistPrdctActHistory';
+import ArtistPrdctActDtls from './components/artist/ArtistPrdctActDtls';
+import ArtistPrdctDtls from './components/artist/ArtistPrdctDtls';
+import ArtworkAnswerReport from './components/artwork/ArtworkAnswerReport';
+import ArtworkWrterReport from './components/artwork/ArtworkWrterReport';
 
 const componentMap = {
   M0002: FavoriteArtworksPage,
@@ -28,9 +35,16 @@ const componentMap = {
   M0005: ArtistProfileManagePage,
   M0006: ArtistPrdctActManagePage,
   M0007: ArtistPrdctManagePage,
+  M2001: ArtistPrdctActHistory,
+  M2002: ArtistPrdctActDtls,
   M4001: ArtistJdgmnPage,
   M4002: ArtistJdgmnDetailPage,
   M4003: ArtistPrdctActRegister,
+  M4004: ArtistProfile,
+  M7001: ArtistPrdctDtls,
+  M7002: ArtistPrdctAll,
+  M1102: ArtworkAnswerReport,
+  M1103: ArtworkWrterReport,
   M9901: NtcnDetail,
   M9902: NtcnSetupDetail,
   M9999: AllMenuPage,

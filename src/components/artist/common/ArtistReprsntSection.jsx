@@ -2,8 +2,9 @@ import { Col, Form, Row } from "react-bootstrap";
 import SectionTitle from "../../common/SectionTitle";
 import ImageUploadBox from "../../common/ImageUploadBox";
 import DatePicker from "react-datepicker";
+import "./ArtistReprsntSection.css";
 
-export default function ArtistReprsntSection({reprsntPrdctFileNo, reprsntPrdctImageNo, reprsntPrdctImageFile, handleReprsntPrdctFileNo, formData, handleChange, num}) {
+export default function ArtistReprsntSection({reprsntPrdctFileNo, reprsntPrdctImageNo, reprsntPrdctImageFile, handleReprsntPrdctFileNo, formData, setFormData, handleChange, num}) {
     return (
             <section className="form-section">
                 <SectionTitle icon="bi-image" number={`${num}. `} title="대표 작품"/>
@@ -23,11 +24,11 @@ export default function ArtistReprsntSection({reprsntPrdctFileNo, reprsntPrdctIm
                     <Col md={8}>
                         <Row className="g-3">
                             <Col md={6}>
-                                <Form.Label htmlFor="prdctNm">작품명</Form.Label>
+                                <Form.Label htmlFor="prdctNm">작품명<em className="ars-required"> *</em></Form.Label>
                                 <Form.Control type="text" id="prdctNm" name="prdctNm" value={formData.prdctNm} onChange={handleChange} placeholder="작품명을 입력하세요."/>
                             </Col>
                             <Col md={6}>
-                                <Form.Label htmlFor="mnfctYear">제작 년도</Form.Label>
+                                <Form.Label htmlFor="mnfctYear">제작 년도<em className="ars-required"> *</em></Form.Label>
                                 <div className="w-100">
                                     <DatePicker
                                         selected={
@@ -48,7 +49,7 @@ export default function ArtistReprsntSection({reprsntPrdctFileNo, reprsntPrdctIm
                                 </div>
                             </Col>
                             <Col xs={12}>
-                                <Form.Label htmlFor="prdctDc">작품 설명</Form.Label>
+                                <Form.Label htmlFor="prdctDc">작품 설명<em className="ars-required"> *</em></Form.Label>
                                 <div className="textarea-wrapper">
                                     <Form.Control as="textarea" row={4} maxLength={500} id="prdctDc" name="prdctDc" value={formData.prdctDc} onChange={handleChange} placeholder="작품에 대한 간단한 설명을 입력해 주세요. (최대 500자)"/>
                                     <div className="text-count">

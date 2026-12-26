@@ -1,9 +1,6 @@
 .profile-complete-page {
-
     width: 100%;
-
     max-width: 860px;
-
     min-height: 100vh;
 
     margin: 0 auto;
@@ -24,7 +21,6 @@
 ============================== */
 
 .complete-header {
-
     position: relative;
 
     display: flex;
@@ -38,7 +34,6 @@
 
 
 .complete-header h1 {
-
     margin: 0;
 
     font-size: 29px;
@@ -48,7 +43,6 @@
 
 
 .complete-back-button {
-
     position: absolute;
 
     left: 0;
@@ -72,7 +66,6 @@
 ============================== */
 
 .complete-stepper {
-
     display: flex;
 
     align-items: flex-start;
@@ -87,7 +80,6 @@
 
 
 .complete-step-group {
-
     display: flex;
 
     align-items: flex-start;
@@ -97,7 +89,6 @@
 
 
 .complete-step {
-
     flex-shrink: 0;
 
     width: 90px;
@@ -107,7 +98,6 @@
 
 
 .complete-step-circle {
-
     display: flex;
 
     align-items: center;
@@ -141,16 +131,13 @@
 
 
 .complete-step-name {
-
     font-size: 17px;
 
     white-space: nowrap;
 }
 
 
-.complete-step.active
-.complete-step-circle {
-
+.complete-step.active .complete-step-circle {
     border-color: #522092;
 
     background: #522092;
@@ -159,9 +146,7 @@
 }
 
 
-.complete-step.active
-.complete-step-name {
-
+.complete-step.active .complete-step-name {
     color: #522092;
 
     font-weight: 700;
@@ -169,7 +154,6 @@
 
 
 .complete-step-line {
-
     flex: 1;
 
     margin-top: 25px;
@@ -186,15 +170,13 @@
 ============================== */
 
 .complete-result {
+    margin-bottom: 45px;
 
     text-align: center;
-
-    margin-bottom: 45px;
 }
 
 
 .complete-check-area {
-
     position: relative;
 
     width: 340px;
@@ -208,7 +190,6 @@
 
 
 .complete-check-circle {
-
     position: absolute;
 
     left: 50%;
@@ -233,8 +214,7 @@
 
     border-radius: 50%;
 
-    background:
-        #f0eaf5;
+    background: #f0eaf5;
 
     color: #5c2c91;
 
@@ -243,7 +223,6 @@
 
 
 .complete-result h2 {
-
     margin:
         0
         0
@@ -258,7 +237,6 @@
 
 
 .complete-result p {
-
     margin: 0;
 
     color: #4a4a4a;
@@ -272,7 +250,6 @@
 ============================== */
 
 .confetti {
-
     position: absolute;
 
     display: block;
@@ -284,7 +261,6 @@
 
 
 .c1 {
-
     left: 45px;
 
     top: 60px;
@@ -297,7 +273,6 @@
 
 
 .c2 {
-
     left: 165px;
 
     top: 30px;
@@ -314,7 +289,6 @@
 
 
 .c3 {
-
     right: 50px;
 
     top: 45px;
@@ -327,7 +301,6 @@
 
 
 .c4 {
-
     right: 12px;
 
     top: 115px;
@@ -344,7 +317,6 @@
 
 
 .c5 {
-
     left: 95px;
 
     bottom: 25px;
@@ -361,7 +333,6 @@
 
 
 .c6 {
-
     right: 70px;
 
     bottom: 25px;
@@ -382,7 +353,6 @@
 ============================== */
 
 .complete-profile-card {
-
     padding:
         42px
         28px
@@ -404,7 +374,6 @@
 ============================== */
 
 .complete-profile-info {
-
     display: flex;
 
     align-items: center;
@@ -418,7 +387,6 @@
 
 
 .complete-profile-image {
-
     flex-shrink: 0;
 
     width: 220px;
@@ -434,7 +402,6 @@
 
 
 .complete-profile-image img {
-
     width: 100%;
 
     height: 100%;
@@ -444,7 +411,6 @@
 
 
 .complete-profile-text h3 {
-
     margin:
         0
         0
@@ -457,7 +423,6 @@
 
 
 .complete-activity-name {
-
     margin-bottom: 28px;
 
     color: #3e3e3e;
@@ -467,7 +432,6 @@
 
 
 .complete-meta {
-
     display: flex;
 
     flex-direction: column;
@@ -477,7 +441,6 @@
 
 
 .complete-meta div {
-
     display: flex;
 
     align-items: center;
@@ -489,7 +452,6 @@
 
 
 .complete-meta svg {
-
     flex-shrink: 0;
 
     font-size: 22px;
@@ -501,7 +463,6 @@
 ============================== */
 
 .complete-artwork-list {
-
     display: grid;
 
     grid-template-columns:
@@ -517,7 +478,6 @@
 
 
 .complete-artwork-item {
-
     aspect-ratio: 1 / 1.25;
 
     overflow: hidden;
@@ -529,7 +489,6 @@
 
 
 .complete-artwork-item img {
-
     width: 100%;
 
     height: 100%;
@@ -543,7 +502,6 @@
 ============================== */
 
 .profile-preview-button {
-
     width: 100%;
 
     height: 75px;
@@ -564,46 +522,124 @@
     font-size: 22px;
 
     font-weight: 700;
+
+    box-shadow: none !important;
 }
 
 
 .profile-preview-button:hover {
+    border-color: #461675 !important;
 
-    background:
-        #faf8ff !important;
+    background: #faf8ff !important;
+
+    color: #461675 !important;
+}
+
+
+.profile-preview-button:focus,
+.profile-preview-button:active {
+    box-shadow: none !important;
 }
 
 
 /* ==============================
-   Home
+   홈으로 이동
 ============================== */
 
-.home-button {
+.profile-complete-page .home-button {
+    display: flex !important;
 
-    display: block;
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    width: auto !important;
+
+    min-width: 0 !important;
+
+    height: auto !important;
 
     margin:
         55px
         auto
-        0;
+        0 !important;
 
-    border: 0;
+    padding:
+        8px
+        16px !important;
 
-    background: transparent;
+    border: 0 !important;
 
-    color: #572295;
+    border-radius: 0 !important;
 
-    font-size: 25px;
+    background: transparent !important;
 
-    font-weight: 700;
+    color: #572295 !important;
+
+    font-size: 22px !important;
+
+    font-weight: 700 !important;
+
+    line-height: 1.4 !important;
+
+    text-align: center !important;
+
+    text-decoration: none !important;
+
+    box-shadow: none !important;
 
     cursor: pointer;
 }
 
 
-.home-button:hover {
+.profile-complete-page .home-button:hover {
+    border: 0 !important;
 
-    text-decoration: underline;
+    background: transparent !important;
+
+    color: #461675 !important;
+
+    text-decoration: underline !important;
+
+    box-shadow: none !important;
+}
+
+
+.profile-complete-page .home-button:focus,
+.profile-complete-page .home-button:focus-visible {
+    border: 0 !important;
+
+    outline: none !important;
+
+    background: transparent !important;
+
+    color: #572295 !important;
+
+    box-shadow: none !important;
+}
+
+
+.profile-complete-page .home-button:active {
+    border: 0 !important;
+
+    background: transparent !important;
+
+    color: #3f126b !important;
+
+    box-shadow: none !important;
+
+    transform: none !important;
+}
+
+
+.profile-complete-page .home-button:disabled {
+    border: 0 !important;
+
+    background: transparent !important;
+
+    color: #aaa !important;
+
+    opacity: 1;
 }
 
 
@@ -616,7 +652,6 @@
 ) {
 
     .profile-complete-page {
-
         padding:
             18px
             20px
@@ -625,19 +660,16 @@
 
 
     .complete-header h1 {
-
         font-size: 23px;
     }
 
 
     .complete-back-button {
-
         font-size: 30px;
     }
 
 
     .complete-stepper {
-
         margin:
             25px
             auto
@@ -646,13 +678,11 @@
 
 
     .complete-step {
-
         width: 65px;
     }
 
 
     .complete-step-circle {
-
         width: 42px;
 
         height: 42px;
@@ -662,19 +692,16 @@
 
 
     .complete-step-name {
-
         font-size: 13px;
     }
 
 
     .complete-step-line {
-
         margin-top: 21px;
     }
 
 
     .complete-check-area {
-
         width: 280px;
 
         height: 210px;
@@ -682,7 +709,6 @@
 
 
     .complete-check-circle {
-
         width: 150px;
 
         height: 150px;
@@ -692,19 +718,16 @@
 
 
     .complete-result h2 {
-
         font-size: 34px;
     }
 
 
     .complete-result p {
-
         font-size: 17px;
     }
 
 
     .complete-profile-card {
-
         padding:
             30px
             20px
@@ -713,7 +736,6 @@
 
 
     .complete-profile-info {
-
         gap: 25px;
 
         padding: 0;
@@ -721,7 +743,6 @@
 
 
     .complete-profile-image {
-
         width: 150px;
 
         height: 150px;
@@ -729,13 +750,11 @@
 
 
     .complete-profile-text h3 {
-
         font-size: 31px;
     }
 
 
     .complete-activity-name {
-
         margin-bottom: 20px;
 
         font-size: 18px;
@@ -743,7 +762,6 @@
 
 
     .complete-meta div {
-
         gap: 8px;
 
         font-size: 14px;
@@ -751,7 +769,6 @@
 
 
     .complete-artwork-list {
-
         gap: 10px;
 
         margin-top: 35px;
@@ -759,7 +776,6 @@
 
 
     .profile-preview-button {
-
         height: 60px;
 
         margin-top: 25px;
@@ -768,11 +784,10 @@
     }
 
 
-    .home-button {
+    .profile-complete-page .home-button {
+        margin-top: 38px !important;
 
-        margin-top: 38px;
-
-        font-size: 21px;
+        font-size: 19px !important;
     }
 }
 
@@ -785,14 +800,22 @@
     max-width: 480px
 ) {
 
-    .complete-profile-info {
+    .profile-complete-page {
+        padding:
+            16px
+            14px
+            35px;
+    }
 
+
+    .complete-profile-info {
         align-items: flex-start;
+
+        gap: 18px;
     }
 
 
     .complete-profile-image {
-
         width: 120px;
 
         height: 120px;
@@ -800,19 +823,57 @@
 
 
     .complete-profile-text h3 {
-
         font-size: 27px;
     }
 
 
     .complete-activity-name {
+        margin-bottom: 15px;
 
         font-size: 16px;
     }
 
 
+    .complete-meta {
+        gap: 8px;
+    }
+
+
     .complete-meta div {
+        gap: 6px;
 
         font-size: 12px;
+    }
+
+
+    .complete-meta svg {
+        font-size: 17px;
+    }
+
+
+    .complete-artwork-list {
+        gap: 8px;
+
+        margin-top: 28px;
+    }
+
+
+    .profile-preview-button {
+        height: 54px;
+
+        margin-top: 22px;
+
+        font-size: 16px;
+    }
+
+
+    .profile-complete-page .home-button {
+        margin-top: 30px !important;
+
+        font-size: 17px !important;
+
+        padding:
+            6px
+            12px !important;
     }
 }

@@ -524,14 +524,70 @@
    하단 버튼
 ============================= */
 
-.bottom-button-area {
+/* .bottom-button-area {
   display: flex;
   justify-content: flex-end;
   gap: 12px;
   margin-top: 15px;
+} */
+.artist-profile-description .bottom-button-area {
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        1fr;
+
+    gap: 28px;
+
+    width: 100%;
+
+    margin-top: 28px;
 }
 
-.cancel-button {
+
+.artist-profile-description .cancel-button,
+.artist-profile-description .next-button {
+    width: 100%;
+
+    height: 62px;
+
+    border-radius: 9px !important;
+
+    font-size: 20px !important;
+
+    font-weight: 700 !important;
+}
+
+.artist-profile-description .cancel-button {
+    border: 1px solid #562092 !important;
+
+    background: #ffffff !important;
+
+    color: #562092 !important;
+}
+
+.artist-profile-description .cancel-button:hover {
+    background: #faf8ff !important;
+}
+
+
+/* 다음 */
+
+.artist-profile-description .next-button {
+    border: 1px solid #51208c !important;
+
+    background: #51208c !important;
+
+    color: #ffffff !important;
+}
+
+.artist-profile-description .next-button:hover {
+    border-color: #40146f !important;
+
+    background: #40146f !important;
+}
+
+/* .cancel-button {
   width: 180px;
   height: 46px;
   background: #fff;
@@ -548,7 +604,7 @@
   align-items: center;
   justify-content: center;
   gap: 55px;
-}
+} */
 
 .next-button:hover {
   background: #36109e;

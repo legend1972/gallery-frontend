@@ -34,19 +34,25 @@ export default function ArtistProfileRegister({onNext}) {
             siteCode: ""
         }
     ]);
+    const [genres, setGenres] = useState([]);
+
     const [siteList, setSiteList] = useState([]);
+    const [genreList, setGenreList] = useState([]);
 
     const [writrImageFile, setWritrImageFile] = useState(null); // 기존 작가 프로필 파일 DTO
     const [writrImageNo, setWritrImageNo] = useState(null); //서버에 이미 저장된 기존 파일 정보
     const [writrFileNo, setWritrFileNo] = useState(null); //사용자가 이번에 새로 선택한 File 객체
 
-    // const [reprsntPrdctImageFile, setReprsntPrdctImageFile] = useState(null); // 기존 대표작품 파일 DTO
-    // const [reprsntPrdctImageNo, setReprsntPrdctImageNo] = useState(null); //서버에 이미 저장된 기존 파일 정보
-    // const [reprsntPrdctFileNo, setReprsntPrdctFileNo] = useState(null); //사용자가 이번에 새로 선택한 File 객체
+    //작가회원번호 초기화
+    const [writrMberNo, setWritrMberNo] = useState("");
+
+    //일반회원번호 초기화
+    const [gnrlMberNo, setGnrlMberNo] = useState("");
 
     const actCode = useRef("ACT");
     const careerSeCode = useRef("CAREER_SE");
     const urlCode = useRef("SITE");
+    const genreCode = useRef("GENRE");
     const [formData, setFormData] = useState({
         nm: "",
         actCode: "",
@@ -57,22 +63,22 @@ export default function ArtistProfileRegister({onNext}) {
         mnfctYear: "",
         prdctDc: ""
     });
-    // const [writrMberNo, setWritrMberNo] = useState("");
-    // const [gnrlMberNo, setGnrlMberNo] = useState("");
-
+    
     /* mount 할때마다 호출 */
     useEffect(() => {
         const fetchActivityTypeList = async () => {
             try {
-                const [actResponse, careerSeResponse, siteResponse, writrResponse] = await Promise.all([
+                const [actResponse, careerSeResponse, siteResponse, genreResponse, writrResponse] = await Promise.all([
                     api.get("/codes/" + actCode.current),
                     api.get("/codes/" + careerSeCode.current),
                     api.get("/codes/" + urlCode.current),
+                    api.get("/codes/" + genreCode.current),
                     api.get("/artist/get")]);
                 
                 setActivityTypeList(actResponse.data?.data ?? []); //활동유형
                 setCareerSeList(careerSeResponse.data?.data ?? []); //경력구분
                 setSiteList(siteResponse.data?.data ?? []); //URL구분
+                setGenreList(genreResponse.data?.data ?? []); //장르
 
                 const responseData = writrResponse.data.data;
                 if(responseData) {
@@ -99,6 +105,7 @@ export default function ArtistProfileRegister({onNext}) {
                         setSites(urlList.length > 0
                             ? urlList
                             : [{sn: 1, url: "", siteCode: ""}]);
+                    setGenres(responseData.genreCodeList ?? []);
                     
                     // setSites(responseData?.writrUrlOutDtoList ?? [{sn: 1, url: "",siteCode: ""}]); //URL정보
                     // 기존 파일은 DTO 전체를 보관한다. 새 파일(File) state와 섞지 않는다.
@@ -109,14 +116,16 @@ export default function ArtistProfileRegister({onNext}) {
                     setWritrFileNo(null);
                     // setReprsntPrdctFileNo(null);
 
-                    // setWritrMberNo(responseData?.writrInfoOutDto.mberNo ?? ""); //작가회원번호
-                    // setGnrlMberNo(responseData?.writrInfoOutDto.gnrlMberNo ?? ""); //작가의 일반회원번호
+                    setWritrMberNo(responseData?.writrInfoOutDto.mberNo ?? ""); //작가회원번호
+                    setGnrlMberNo(responseData?.writrInfoOutDto.gnrlMberNo ?? ""); //작가의 일반회원번호
 
                     setWritrImageNo(responseData?.writrFileDtlsOutDto.fileUrl ?? ""); //예) api/file/파일번호/순서
                     // setReprsntPrdctImageNo(responseData?.reprsntPrdctFileDtlsOutDto.fileUrl ?? ""); //예) api/file/파일번호/순서
                 }
             } catch (error) {
                 console.error(error);
+
+                setGenres([]);
             }
         };
 
@@ -223,8 +232,13 @@ export default function ArtistProfileRegister({onNext}) {
     };
 
     const handleNext = () => {
+        handleSubmit();
         onNext();
     };
+
+    const handleCancel = () => {
+        navigate("/");
+    }
 
     ////작가 경력 추가 반영
     const addCareer = () => {
@@ -243,16 +257,66 @@ export default function ArtistProfileRegister({onNext}) {
         });
     };
 
+
+    /********************************************************
+     * onSubmit (API 호출)
+     ********************************************************/
+    const handleSubmit = async () => {
+        //작가정보/경력정보/URL정보/작가 프로필 파일 내역/대표 작품 파일 내역 세팅
+        const writrInfoBindingDto = {
+            writrInfoInDto: {
+                ...formData,
+                mberNo: writrMberNo,
+                gnrlMberNo: gnrlMberNo,
+                writrFileNo: writrImageFile?.fileNo ?? ""
+            },
+            writrCareerInDtoList: careers,
+            writrUrlInDtoList: sites,
+            genres: genres,
+        };
+
+        // 수정 화면에서도 기존 파일 자체가 없는 경우는 파일 입력을 요구한다.
+        if (!writrImageFile && !writrFileNo) {
+            alert("작가 프로필 사진을 등록하지 않았습니다. 확인하세요.");
+            return;
+        }
+
+        const requestData = new FormData();
+
+        /**
+         * 작가 등록 정보
+         * 기본 정보, 경력 정보, URL 정보
+         */
+        requestData.append("writrInfoBindingDto",
+            new Blob(
+                [JSON.stringify(writrInfoBindingDto)],
+                {
+                    type: "application/json",
+                }
+            )
+        );
+
+        /*
+         * 새 파일을 선택한 경우에만 multipart에 첨부한다.
+         * 새 파일이 없으면 백엔드는 기존 파일을 유지한다.
+         */
+        if (writrFileNo) {
+            requestData.append("writrFile", writrFileNo);
+        }
+
+        try {
+            const response = await api.put("/artist/change", requestData);
+            
+            console.log(response.data.message);
+        } catch (error) {
+            console.error(error);
+            alert(error.response?.data?.message ?? "작가 등록 신청 중 오류가 발생했습니다.");
+        }
+    };
+
     return (
         <div>
-            <Container fluid className="profile-register">
-                {/* <div className="page-header">
-                    <div>
-                        <h1>프로필 등록</h1>
-                        <p>작가 등록 신청 정보를 바탕으로 프로필을 완성해 주세요.</p>
-                    </div>
-                </div>
-                <ProfileStep num={0}/> */}
+            <Container fluid className="profile-register artist-profile-description">
                 <div className="auto-guide">
                     <FiInfo className="auto-guide-icon"/>
                     <div>
@@ -265,13 +329,13 @@ export default function ArtistProfileRegister({onNext}) {
                     </div>
                 </div>
 
-                <ArtistBasicInfoSection formData={formData} handleChange={handleChange} activityTypeList={activityTypeList} num={1}/>
+                <ArtistBasicInfoSection formData={formData} handleChange={handleChange} activityTypeList={activityTypeList} genreList={genreList} genres={genres} setGenres={setGenres} num={1}/>
                 <ArtistProfileImageSection writrImageNo={writrImageNo} writrImageFile={writrImageFile} handleWritrFileNo={handleWritrFileNo} writrFileNo={writrFileNo} num={2}/>
                 <ArtistCareerSection careers={careers} careerSeList={careerSeList} removeCareer={removeCareer} changeCareer={changeCareer} addCareer={addCareer} num={3}/>
                 <ArtistLinkSection sites={sites} siteList={siteList} changeSite={changeSite} removeSite={removeSite} addSite={addSite}  num={4}/>
 
                 <div className="bottom-button-area">
-                    <Button variant="outline-secondary" className="cancel-button">
+                    <Button variant="outline-secondary" className="cancel-button" onClick={handleCancel}>
                         취소
                     </Button>
 

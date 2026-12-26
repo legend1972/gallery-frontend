@@ -1,0 +1,617 @@
+/* ========================================
+   공통 변수 및 Modal 설정
+======================================== */
+
+.pah-container {
+    --pah-primary: #4b2b76;
+    --pah-primary-light: #eee9f5;
+    --pah-border: #e8e8e8;
+    --pah-text: #171717;
+    --pah-secondary: #666666;
+
+    color: var(--pah-text);
+}
+
+.pah-container .modal-dialog {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+.pah-container .modal-content {
+    width: 100%;
+    height: 100%;
+
+    background-color: #ffffff;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    overflow: hidden;
+}
+
+/* ========================================
+   상단 헤더
+======================================== */
+
+.pah-container .pah-header {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 100%;
+    padding: 24px 48px 20px;
+
+    border: none;
+    border-radius: 0;
+
+    background-color: #ffffff;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* 뒤로가기 버튼 */
+
+.pah-container .pah-back-button.btn {
+    position: absolute;
+    top: 24px;
+    left: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+
+    color: var(--pah-text);
+    font-size: 26px;
+    text-decoration: none;
+    box-shadow: none;
+}
+
+.pah-container .pah-back-button.btn:hover,
+.pah-container .pah-back-button.btn:active {
+    background-color: transparent;
+    color: var(--pah-primary);
+    box-shadow: none;
+}
+
+/* 화면 제목 */
+
+.pah-title {
+    margin: 0 0 8px;
+
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    color: var(--pah-text);
+}
+
+/* 화면 안내 문구 */
+
+.pah-description {
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    color: #555555;
+    word-break: keep-all;
+}
+
+/* ========================================
+   Modal Body
+======================================== */
+
+.pah-container .pah-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    flex: 1 1 auto;
+    min-height: 0;
+
+    width: 100%;
+    padding: 16px 28px 24px;
+
+    box-sizing: border-box;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.pah-container .pah-body::-webkit-scrollbar {
+    display: none;
+}
+
+/* ========================================
+   활동 유형 필터
+======================================== */
+
+.pah-filter-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: 100%;
+    min-width: 0;
+    gap: 12px;
+
+    margin-bottom: 24px;
+    padding: 2px 0;
+
+    overflow: visible;
+}
+
+.pah-filter-list::-webkit-scrollbar {
+    display: none;
+}
+
+/* 필터 버튼 */
+
+.pah-container .pah-filter-button.btn {
+    flex-shrink: 0;
+
+    min-width: 76px;
+    padding: 9px 22px;
+
+    background-color: #ffffff;
+    color: #333333;
+
+    border: 1px solid #dddddd;
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    box-shadow: none;
+
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.pah-container .pah-filter-button.btn:hover {
+    background-color: var(--pah-primary-light);
+    color: var(--pah-primary);
+    border-color: var(--pah-primary);
+}
+
+.pah-container .pah-filter-button.btn.active,
+.pah-container .pah-filter-button.btn.active:hover,
+.pah-container .pah-filter-button.btn:active {
+    background-color: var(--pah-primary);
+    color: #ffffff;
+    border-color: var(--pah-primary);
+
+    box-shadow: none;
+}
+
+.pah-container .pah-filter-button.btn:focus-visible {
+    outline: 2px solid var(--pah-primary);
+    outline-offset: -2px;
+    box-shadow: none;
+}
+
+/* ========================================
+   작품 활동 목록 영역
+======================================== */
+
+.pah-history-box {
+    flex-shrink: 0;
+
+    width: 100%;
+    padding: 0 20px;
+
+    background-color: #ffffff;
+
+    border: 1px solid var(--pah-border);
+    border-radius: 12px;
+
+    box-sizing: border-box;
+}
+
+/* ========================================
+   연도별 그룹
+======================================== */
+
+.pah-year-group {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+
+    column-gap: 10px;
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid var(--pah-border);
+}
+
+.pah-year-group:last-child {
+    border-bottom: none;
+}
+
+/* 연도 */
+
+.pah-year {
+    padding-top: 6px;
+
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    color: var(--pah-primary);
+}
+
+/* ========================================
+   타임라인
+======================================== */
+
+.pah-timeline {
+    position: relative;
+    min-width: 0;
+}
+
+.pah-timeline-item {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+
+    column-gap: 14px;
+
+    min-height: 86px;
+}
+
+.pah-timeline-item:last-child {
+    min-height: 0;
+}
+
+/* 타임라인 점 영역 */
+
+.pah-timeline-marker {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+}
+
+/* 타임라인 점 */
+
+.pah-timeline-dot {
+    position: absolute;
+
+    top: 17px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 1;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background-color: var(--pah-primary);
+}
+
+/* 타임라인 연결선 */
+
+.pah-timeline-item:not(:last-child)
+.pah-timeline-marker::after {
+    content: "";
+
+    position: absolute;
+
+    top: 23px;
+    bottom: -23px;
+    left: 50%;
+
+    width: 1px;
+
+    background-color: #a99aba;
+
+    transform: translateX(-50%);
+}
+
+/* ========================================
+   활동 상세 내용
+======================================== */
+
+.pah-activity-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    min-width: 0;
+    padding: 10px 0 16px;
+
+    border-bottom: 1px solid var(--pah-border);
+}
+
+.pah-timeline-item:last-child
+.pah-activity-content {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+/* 활동 정보 */
+
+.pah-activity-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 활동 유형 및 제목 영역 */
+
+.pah-activity-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 7px;
+}
+
+/* 활동 유형 */
+
+.pah-activity-type {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    padding: 5px 10px;
+
+    border-radius: 5px;
+
+    background-color: var(--pah-primary-light);
+    color: var(--pah-primary);
+
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* 활동 제목 */
+
+.pah-activity-title {
+    min-width: 0;
+
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: var(--pah-text);
+
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+/* 활동 장소 */
+
+.pah-activity-location {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: #555555;
+
+    overflow-wrap: anywhere;
+}
+
+.pah-activity-location:empty {
+    display: none;
+}
+
+/* 활동 기간 */
+
+.pah-activity-period {
+    flex-shrink: 0;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: var(--pah-secondary);
+
+    text-align: right;
+    white-space: nowrap;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   조회 결과 없음 / 오류 / 로딩
+======================================== */
+
+.pah-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-height: 240px;
+    padding: 24px;
+
+    color: #888888;
+
+    font-size: 14px;
+    text-align: center;
+}
+
+.pah-empty svg {
+    font-size: 30px;
+    color: #aaaaaa;
+}
+
+/* ========================================
+   하단 안내 문구
+======================================== */
+
+.pah-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    gap: 8px;
+
+    margin-top: 24px;
+    margin-bottom: 12px;
+
+    font-size: 13px;
+    color: #666666;
+    text-align: center;
+}
+
+.pah-footer svg {
+    flex-shrink: 0;
+    font-size: 17px;
+}
+
+/* ========================================
+   모바일 반응형
+======================================== */
+
+@media (max-width: 576px) {
+
+    .pah-container .pah-header {
+        padding: 20px 36px 14px;
+    }
+
+    .pah-container .pah-back-button.btn {
+        top: 19px;
+        left: 10px;
+
+        width: 28px;
+        height: 32px;
+
+        font-size: 23px;
+    }
+
+    .pah-title {
+        font-size: 22px;
+    }
+
+    .pah-description {
+        font-size: 12px;
+    }
+
+    .pah-container .pah-body {
+        padding: 12px 14px 20px;
+    }
+
+    .pah-filter-list {
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+
+    .pah-container .pah-filter-button.btn {
+        min-width: 58px;
+        padding: 7px 15px;
+
+        font-size: 13px;
+    }
+
+    .pah-history-box {
+        padding: 0 12px;
+        border-radius: 10px;
+    }
+
+    .pah-year-group {
+        grid-template-columns: 46px minmax(0, 1fr);
+        column-gap: 4px;
+
+        padding: 16px 0;
+    }
+
+    .pah-year {
+        padding-top: 5px;
+        font-size: 18px;
+    }
+
+    .pah-timeline-item {
+        grid-template-columns: 14px minmax(0, 1fr);
+        column-gap: 8px;
+
+        min-height: 80px;
+    }
+
+    .pah-timeline-dot {
+        top: 14px;
+
+        width: 9px;
+        height: 9px;
+    }
+
+    .pah-timeline-item:not(:last-child)
+    .pah-timeline-marker::after {
+        top: 18.5px;
+        bottom: -18.5px;
+    }
+
+    .pah-activity-content {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 5px;
+        padding: 8px 0 12px;
+    }
+
+    .pah-activity-heading {
+        gap: 6px;
+        margin-bottom: 5px;
+    }
+
+    .pah-activity-type {
+        padding: 3px 7px;
+        font-size: 11px;
+    }
+
+    .pah-activity-title {
+        font-size: 14px;
+    }
+
+    .pah-activity-location {
+        font-size: 12px;
+    }
+
+    .pah-activity-period {
+        font-size: 12px;
+        text-align: left;
+    }
+
+    .pah-footer {
+        margin-top: 18px;
+        font-size: 11px;
+    }
+}

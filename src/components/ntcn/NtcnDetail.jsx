@@ -274,7 +274,11 @@ export default function NtcnDetail({show, onHide, onOpenSetup}) {
          */
         onHide();
 
-        navigate(mberNtcn.menuUrl + `${mberNtcn.trgetNo}/${mberNtcn.email}`);
+        if(mberNtcn.ntcnSetupCode === "WRITR_JDGMN") {
+            navigate(mberNtcn.menuUrl + `${mberNtcn.trgetNo}/${mberNtcn.email}`);
+        } else if(mberNtcn.ntcnSetupCode === "ARTWORK_LIKE") {
+            // navigate(mberNtcn.menuUrl + `${mberNtcn.trgetNo}`); SJH
+        }
     };
 
     /**

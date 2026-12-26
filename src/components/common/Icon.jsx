@@ -1,6 +1,8 @@
 import * as Fi from "react-icons/fi";
 import * as Bs from "react-icons/bs";
 import * as Ic from "react-bootstrap-icons";
+import * as Fa from "react-icons/fa";
+import * as Fa6 from "react-icons/fa6";
 
 const iconMap = {
     FiHome: Fi.FiHome,
@@ -49,6 +51,16 @@ const iconMap = {
     BsPencil: Bs.BsPencil,
     BsGrid: Bs.BsGrid,
     BsThreeDots: Bs.BsThreeDots,
+    FaInstagram: Fa.FaInstagram,
+    FaYoutube: Fa.FaYoutube,
+    FaFacebookF: Fa.FaFacebookF,
+    FaXTwitter: Fa6.FaXTwitter,
+    FaThreads: Fa.FaThreads,
+    FaTiktok: Fa.FaTiktok,
+    FaPinterest: Fa.FaPinterest,
+    FaBehance: Fa.FaBehance,
+    FaArtstation: Fa.FaArtstation,
+    FiGlobe: Fi.FiGlobe,
 };
 
 export default function Icon({iconNm, size=22, className=""}) {

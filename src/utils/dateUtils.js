@@ -85,3 +85,73 @@ export const formatWeekDay = (value) => {
         `(${weekDay[date.getDay()]})`
     );
 }
+
+// 활동 기간 표시
+export const formatPeriod = (beginDate, endDate) => {
+
+    const begin = formatDate(beginDate);
+    const end = formatDate(endDate);
+
+    if (endDate === "9999-12-31") {
+        return `${begin} ~ 현재`;
+    }
+
+    if (!begin) return end;
+    if (!end) return begin;
+
+    return `${begin} ~ ${end}`;
+};
+
+// 활동 기간 표시
+export const formatPeriodWeek = (bgnde, endde) => {
+
+    if (!bgnde && !endde) return "";
+
+    if (!endde || bgnde === endde) {
+        return formatDateWeek(bgnde);
+    }
+
+    return `${formatDateWeek(bgnde)} ~ ${formatDateWeek(endde)}`;
+};
+
+export const formatDateWeek = (date) => {
+
+    if (!date) return "";
+
+    const value = String(date).substring(0, 10);
+
+    if (value === "9999-12-31") {
+        return "현재";
+    }
+
+    const [year, month, day] = value.split("-");
+
+    const localDate = new Date(
+        Number(year),
+        Number(month) - 1,
+        Number(day)
+    );
+
+    const week = ["일", "월", "화", "수", "목", "금", "토"];
+
+    return `${year}.${month}.${day} (${week[localDate.getDay()]})`;
+};
+
+/**
+ * 날짜 및 시간을 YYYY.MM.DD HH:mm 형식으로 변환
+ */
+export const formatDateTime = (dateTime) => {
+    if (!dateTime) return "";
+
+    const date = new Date(dateTime);
+
+    if (Number.isNaN(date.getTime())) return "";
+
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    const hour = String(date.getHours()).padStart(2, "0");
+    const minute = String(date.getMinutes()).padStart(2, "0");
+
+    return `${year}.${month}.${day} ${hour}:${minute}`;
+};

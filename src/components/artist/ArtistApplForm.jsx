@@ -38,6 +38,8 @@ export default function ArtistApplForm() {
     const urlCode = useRef("SITE");
     const [siteList, setSiteList] = useState([]);
 
+    const genreList = useRef([]);
+
     /**
      * 초기화
      */
@@ -433,7 +435,7 @@ export default function ArtistApplForm() {
                 <hr className="my-4 my-lg-5"></hr>
                 <ArtistBasicInfoSection formData={formData} handleChange={handleChange} activityTypeList={activityTypeList} num={1}/>
                 <ArtistProfileImageSection writrImageNo={writrServerFileNo} writrImageFile={writrImageFile} handleWritrFileNo={handleWritrFileNo} writrFileNo={writrLocalFileNo} num={2}/>
-                <ArtistReprsntSection reprsntPrdctFileNo={reprsntPrdctFileNo} reprsntPrdctImageNo={reprsntPrdctImageNo} reprsntPrdctImageFile={reprsntPrdctImageFile} handleReprsntPrdctFileNo={handleReprsntPrdctFileNo} formData={formData} handleChange={handleChange} num={3}/>
+                <ArtistReprsntSection reprsntPrdctFileNo={reprsntPrdctFileNo} reprsntPrdctImageNo={reprsntPrdctImageNo} reprsntPrdctImageFile={reprsntPrdctImageFile} handleReprsntPrdctFileNo={handleReprsntPrdctFileNo} formData={formData} setFormData={setFormData} handleChange={handleChange} num={3}/>
                 <ArtistCareerSection careers={careers} careerSeList={careerSeList} removeCareer={removeCareer} changeCareer={changeCareer} addCareer={addCareer} num={4}/>
                 <ArtistLinkSection sites={sites} siteList={siteList} changeSite={changeSite} removeSite={removeSite} addSite={addSite} num={5}/>
 
@@ -720,7 +722,7 @@ export default function ArtistApplForm() {
                         <li>승인 후 프로필을 추가로 작성하여 작품 활동을 시작할 수 있습니다.</li>
                     </ul>
                 </div>
-                <Button type="button" variant="outline-secondary" className="temp-save-button w-100 mt-4" size="lg">임시 저장</Button>
+                {/* <Button type="button" variant="outline-secondary" className="temp-save-button w-100 mt-4" size="lg">임시 저장</Button> */}
                 <Button type="submit" className="submit-button w-100 mt-4" size="lg">{writrMberNo ? "신청정보 수정": "신청하기"}</Button>
             </fieldset>
         </Form>

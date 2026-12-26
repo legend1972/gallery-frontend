@@ -1,0 +1,614 @@
+/* ========================================
+   댓글 신고 모달
+======================================== */
+
+.apar-modal {
+    --apar-primary: #482480;
+    --apar-primary-light: #eee7f7;
+    --apar-text: #25252d;
+    --apar-muted: #85858f;
+    --apar-border: #dedee5;
+    --apar-danger: #e8294e;
+
+    overflow-x: hidden;
+}
+
+.apar-modal *,
+.apar-modal *::before,
+.apar-modal *::after {
+    box-sizing: border-box;
+}
+
+.apar-dialog {
+    width: calc(100% - 32px);
+    max-width: 740px;
+    margin: 12px auto;
+}
+
+.apar-modal .modal-content {
+    border: none;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 10px 40px rgba(40, 22, 70, 0.08);
+    overflow: visible;
+}
+
+.apar-form {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: visible;
+}
+
+
+/* ========================================
+   상단 제목
+======================================== */
+
+.apar-header {
+    flex-shrink: 0;
+    padding: 20px 28px 14px;
+    border-bottom: none;
+}
+
+.apar-header-content {
+    width: 100%;
+    text-align: center;
+}
+
+.apar-title {
+    margin: 0;
+    color: var(--apar-text);
+    font-size: 25px;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.apar-description {
+    margin: 8px 0 0;
+    color: var(--apar-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   본문
+======================================== */
+
+.apar-body {
+    padding: 0 28px;
+    color: var(--apar-text);
+    font-size: 14px;
+    overflow: visible;
+}
+
+.apar-section {
+    margin-top: 16px;
+}
+
+.apar-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.apar-section-title {
+    margin: 0;
+    color: var(--apar-text);
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.apar-required {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--apar-primary-light);
+    color: #8056b5;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+
+/* ========================================
+   신고 대상 댓글
+======================================== */
+
+.apar-target-section {
+    padding: 14px;
+    border: 1px solid #e4ddeb;
+    border-radius: 7px;
+    background: #f8f6fb;
+}
+
+.apar-target-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 10px;
+}
+
+.apar-target-image,
+.apar-empty-image {
+    flex-shrink: 0;
+    width: 100px;
+    height: 100px;
+    border-radius: 7px;
+}
+
+.apar-target-image {
+    object-fit: cover;
+}
+
+.apar-empty-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ebe7f0;
+    color: var(--apar-muted);
+    font-size: 12px;
+}
+
+.apar-target-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding: 0;
+}
+
+.apar-info-row {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+    line-height: 1.5;
+}
+
+.apar-info-label {
+    color: #85749e;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.apar-info-value {
+    min-width: 0;
+    color: var(--apar-text);
+    font-size: 13px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   신고 사유 선택
+======================================== */
+
+.apar-reason-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.apar-reason-item {
+    min-height: 20px;
+    margin-bottom: 0;
+}
+
+.apar-modal .form-check-input {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    border: 1px solid #cccbd3;
+    cursor: pointer;
+}
+
+.apar-modal .form-check-label {
+    padding-left: 4px;
+    color: var(--apar-text);
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.apar-modal .form-check-input:checked {
+    border-color: var(--apar-primary);
+    background-color: var(--apar-primary);
+}
+
+.apar-modal .form-check-input:focus {
+    border-color: var(--apar-primary);
+    box-shadow: 0 0 0 3px rgba(72, 36, 128, 0.1);
+}
+
+
+/* ========================================
+   상세 사유 입력
+======================================== */
+
+.apar-textarea-wrapper {
+    position: relative;
+}
+
+.apar-textarea {
+    min-height: 90px;
+    padding: 10px 12px 28px;
+    border: 1px solid #d5d5dc;
+    border-radius: 7px;
+    color: var(--apar-text);
+    font-size: 14px;
+    line-height: 1.5;
+    resize: none;
+}
+
+.apar-textarea::placeholder {
+    color: #a1a1aa;
+    font-size: 13px;
+}
+
+.apar-textarea:focus {
+    border-color: #987bbd;
+    box-shadow: 0 0 0 3px rgba(72, 36, 128, 0.07);
+}
+
+.apar-text-count {
+    position: absolute;
+    right: 12px;
+    bottom: 8px;
+    color: var(--apar-muted);
+    font-size: 11px;
+    pointer-events: none;
+}
+
+
+/* ========================================
+   신고 안내
+======================================== */
+
+.apar-notice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 10px 14px;
+    border: 1px solid #e0d7ee;
+    border-radius: 7px;
+    background: #f5f1fa;
+    color: #8a6ab6;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.apar-notice-icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+}
+
+
+/* ========================================
+   신고 접수 동의
+======================================== */
+
+.apar-agreement {
+    margin-top: 14px;
+}
+
+.apar-agreement .form-check {
+    margin-bottom: 0;
+}
+
+.apar-agreement .form-check-label {
+    font-size: 13px;
+}
+
+.apar-agree-required {
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+
+/* ========================================
+   오류 메시지
+======================================== */
+
+.apar-error {
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid #f3d0d6;
+    border-radius: 6px;
+    background: #fff3f5;
+    color: #c62842;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   하단 버튼
+======================================== */
+
+.apar-footer {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+    gap: 16px;
+    padding: 16px 28px 20px;
+    border-top: none;
+}
+
+.apar-footer > * {
+    margin: 0;
+}
+
+.apar-cancel-button,
+.apar-submit-button {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.apar-cancel-button {
+    border-color: #d5d5dc;
+    background: #ffffff;
+    color: var(--apar-text);
+}
+
+.apar-cancel-button:hover {
+    border-color: #bdbdc5;
+    background: #f5f5f7;
+    color: var(--apar-text);
+}
+
+.apar-submit-button {
+    border-color: var(--apar-danger);
+    background: var(--apar-danger);
+    color: #ffffff;
+}
+
+.apar-submit-button:hover:not(:disabled) {
+    border-color: #d31e41;
+    background: #d31e41;
+}
+
+.apar-submit-button:disabled {
+    border-color: #e9a4b1;
+    background: #e9a4b1;
+    color: #ffffff;
+    opacity: 1;
+}
+
+
+/* ========================================
+   모바일 화면
+======================================== */
+
+@media (max-width: 576px) {
+
+    .apar-dialog {
+        width: calc(100% - 16px);
+        margin: 8px auto;
+    }
+
+    .apar-modal .modal-content {
+        border-radius: 12px;
+    }
+
+    .apar-header {
+        padding: 16px 16px 12px;
+    }
+
+    .apar-title {
+        font-size: 22px;
+    }
+
+    .apar-description {
+        margin-top: 7px;
+        font-size: 12px;
+    }
+
+    .apar-body {
+        padding: 0 16px;
+    }
+
+    .apar-target-section {
+        padding: 12px;
+    }
+
+    .apar-target-content {
+        gap: 10px;
+    }
+
+    .apar-target-image,
+    .apar-empty-image {
+        width: 70px;
+        height: 70px;
+    }
+
+    .apar-target-info {
+        gap: 6px;
+    }
+
+    .apar-info-row {
+        grid-template-columns: 54px minmax(0, 1fr);
+        gap: 5px;
+    }
+
+    .apar-info-label,
+    .apar-info-value {
+        font-size: 12px;
+    }
+
+    .apar-section {
+        margin-top: 14px;
+    }
+
+    .apar-section-title {
+        font-size: 14px;
+    }
+
+    .apar-reason-list {
+        gap: 6px;
+    }
+
+    .apar-textarea {
+        min-height: 85px;
+        font-size: 13px;
+    }
+
+    .apar-notice {
+        margin-top: 12px;
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .apar-agreement {
+        margin-top: 12px;
+    }
+
+    .apar-agreement .form-check-label {
+        font-size: 12px;
+    }
+
+    .apar-footer {
+        gap: 10px;
+        padding: 14px 16px 16px;
+    }
+
+    .apar-cancel-button,
+    .apar-submit-button {
+        height: 42px;
+        font-size: 14px;
+    }
+}
+
+
+/* ========================================
+   화면 높이가 낮은 경우
+======================================== */
+
+@media (max-height: 800px) {
+
+    .apar-header {
+        padding-top: 14px;
+        padding-bottom: 12px;
+    }
+
+    .apar-title {
+        font-size: 22px;
+    }
+
+    .apar-section {
+        margin-top: 12px;
+    }
+
+    .apar-section-heading {
+        margin-bottom: 8px;
+    }
+
+    .apar-reason-list {
+        gap: 5px;
+    }
+
+    .apar-target-image,
+    .apar-empty-image {
+        width: 80px;
+        height: 80px;
+    }
+
+    .apar-notice,
+    .apar-agreement {
+        margin-top: 10px;
+    }
+
+    .apar-footer {
+        padding-top: 12px;
+        padding-bottom: 14px;
+    }
+}
+
+/* ========================================
+   댓글 신고 모달 스크롤바 숨김
+======================================== */
+
+.apar-modal {
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.apar-modal::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.apar-modal .apar-body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.apar-modal .apar-body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* 신고 대상 작품 이미지 크기 고정 */
+
+.apar-modal .apar-target-image,
+.apar-modal .apar-empty-image {
+    display: block;
+    flex: 0 0 100px;
+
+    width: 100px;
+    height: 100px;
+
+    min-width: 100px;
+    min-height: 100px;
+
+    max-width: 100px;
+    max-height: 100px;
+
+    border-radius: 7px;
+    background-color: #f7f7f8;
+    object-fit: contain;
+    object-position: center;
+}
+
+.apar-modal .apar-empty-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 모바일 */
+
+@media (max-width: 576px) {
+
+    .apar-modal .apar-target-image,
+    .apar-modal .apar-empty-image {
+        flex-basis: 70px;
+
+        width: 70px;
+        height: 70px;
+
+        min-width: 70px;
+        min-height: 70px;
+
+        max-width: 70px;
+        max-height: 70px;
+    }
+}

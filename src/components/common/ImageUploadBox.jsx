@@ -1,7 +1,7 @@
-import { Form } from "react-bootstrap";
+import { Form, Image } from "react-bootstrap";
 import { useEffect, useState } from "react";
 
-export default function ImageUploadBox({inputId, icon, title, desc, image, existingFileUrl = "", fileNo, onChange}) {
+export default function ImageUploadBox({inputId, icon, title, desc, image, existingFileUrl = "", fileNo, onChange, circle = false}) {
     // const previewUrl = fileNo instanceof File ? URL.createObjectURL(fileNo) : image;
                             // image={reprsntPrdctFileNo} //사용자가 선택한 파일
                             // existingFileUrl={reprsntPrdctImageNo ?? ""} //서버에서 받은 파일 정보 (api/file/파일번호/순번)
@@ -30,15 +30,19 @@ export default function ImageUploadBox({inputId, icon, title, desc, image, exist
             <Form.Control type="file" accept="image/jpeg, image/png" hidden onChange={onChange} id={inputId} name={inputId}></Form.Control>
             {previewUrl ? (
                 <div className="image-preview-wrapper">
-                    <img src={previewUrl} alt={`${title} 미리보기`} className="image-preview"/>
+                    {circle ? (
+                        <Image src={previewUrl} alt={`${title} 미리보기`} fluid roundedCircle className="image-preview"/>
+                    ) : (
+                        <Image src={previewUrl} alt={`${title} 미리보기`} className="image-preview"/>
+                    )}
                     <div className="image-change-text">
                         클릭하여 이미지 변경
                     </div>
-                    {fileNo && !image && (
+                    {/* {fileNo && !image && (
                         <div className="image-file-no">
                             기존 파일: {fileNo}
                         </div>
-                    )}
+                    )} */}
                 </div>
             ) : (
                 <>

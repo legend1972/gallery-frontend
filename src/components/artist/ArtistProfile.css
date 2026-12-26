@@ -1,0 +1,1067 @@
+/* ==============================
+   전체 화면 모달
+============================== */
+
+.apf-container {
+
+    --apf-primary: #69368e;
+    --apf-primary-light: #9670ae;
+    --apf-border: #f0f0f2;
+    --apf-text: #171717;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0 !important;
+
+    border: none;
+    background-color: #fff;
+    color: var(--apf-text);
+
+    overflow: hidden;
+}
+
+.apf-container * {
+    box-sizing: border-box;
+}
+
+
+/* ==============================
+   모달 전체 크기
+============================== */
+
+.apf-container .modal-dialog {
+
+    width: 100%;
+    max-width: none;
+
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+
+    margin: 0;
+    padding: 0;
+}
+
+.apf-container .modal-content {
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    background-color: #fff;
+
+    overflow: hidden;
+}
+
+
+/* ==============================
+   모달 상단 메뉴
+============================== */
+
+.apf-container .modal-header {
+
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    min-height: 48px;
+
+    margin: 0;
+    padding: 8px 16px;
+
+    border: none;
+    border-radius: 0;
+
+    background-color: #fff;
+}
+
+
+/* 뒤로가기 버튼 */
+
+.apf-container .modal-header .btn {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+
+    background: transparent;
+    color: #171717;
+
+    font-size: 24px;
+    text-decoration: none;
+
+    box-shadow: none;
+
+    cursor: pointer;
+}
+
+.apf-container .modal-header .btn:hover {
+
+    background: transparent;
+    color: var(--apf-primary);
+}
+
+
+/* ==============================
+   모달 본문
+============================== */
+
+.apf-container .modal-body {
+
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 12px 16px 24px;
+
+    background-color: #fff;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.apf-container .modal-body::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* ==============================
+   작가 기본정보
+============================== */
+
+.apf-profile {
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+
+    gap: 32px;
+
+    padding: 0 16px;
+    margin-bottom: 20px;
+}
+
+.apf-profile-image-wrap {
+
+    flex-shrink: 0;
+
+    width: 150px;
+    height: 150px;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    background: #f4f4f4;
+}
+
+.apf-profile-image {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.apf-profile-placeholder {
+
+    width: 100%;
+    height: 100%;
+
+    color: #d2c9db;
+}
+
+.apf-profile-info {
+
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+}
+
+.apf-artist-name {
+
+    margin: 0;
+
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+.apf-artist-type {
+
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.apf-artist-location {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 14px;
+}
+
+.apf-artist-location svg {
+    flex-shrink: 0;
+}
+
+.apf-profile-stats {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 4px;
+
+    font-size: 16px;
+}
+
+.apf-stat-item {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.apf-stat-item svg {
+
+    color: var(--apf-primary);
+    font-size: 23px;
+}
+
+.apf-stat-divider {
+
+    width: 1px;
+    height: 16px;
+
+    background-color: #d9d9d9;
+}
+
+
+/* ==============================
+   공통 섹션 카드
+============================== */
+
+.apf-section {
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 16px 22px;
+    margin-bottom: 12px;
+
+    border: 1px solid var(--apf-border);
+    border-radius: 16px;
+
+    background-color: #fff;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+}
+
+.apf-section-title {
+
+    margin: 0 0 12px;
+
+    font-size: 18px;
+    font-weight: 750;
+    line-height: 1.4;
+
+    color: #161616;
+}
+
+.apf-section-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 12px;
+}
+
+.apf-section-header .apf-section-title {
+    margin: 0;
+}
+
+.apf-view-all {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    color: #222;
+    font-size: 14px;
+    white-space: nowrap;
+
+    cursor: pointer;
+}
+
+.apf-view-all svg {
+    font-size: 18px;
+}
+
+.apf-view-all:hover {
+    color: var(--apf-primary);
+}
+
+
+/* ==============================
+   SNS 링크
+============================== */
+
+.apf-sns-list {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    width: 100%;
+    padding: 4px 0;
+
+    overflow-x: auto;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.apf-sns-list::-webkit-scrollbar {
+    display: none;
+}
+
+.apf-sns-item {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    flex: 1 0 70px;
+
+    gap: 8px;
+
+    color: #222;
+    text-decoration: none;
+}
+
+.apf-sns-icon {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    color: #fff;
+    font-size: 27px;
+
+    transition: transform 0.15s ease;
+}
+
+.apf-sns-item:hover .apf-sns-icon {
+    transform: translateY(-3px);
+}
+
+.apf-sns-icon.instagram {
+
+    background: radial-gradient(
+        circle at 30% 100%,
+        #ffdc80 0%,
+        #f77737 25%,
+        #e1306c 50%,
+        #833ab4 75%,
+        #405de6 100%
+    );
+}
+
+.apf-sns-icon.youtube {
+    background-color: #ff0000;
+}
+
+.apf-sns-icon.behance {
+    background-color: #0057ff;
+}
+
+.apf-sns-icon.facebook {
+    background-color: #0866ff;
+}
+
+.apf-sns-icon.twitter {
+    background-color: #000;
+}
+
+.apf-sns-icon.website {
+    background-color: var(--apf-primary);
+}
+
+.apf-sns-name {
+
+    font-size: 12px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+
+/* ==============================
+   자기소개 / 작품 설명
+============================== */
+
+.apf-description-layout {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+}
+
+.apf-description {
+
+    flex: 1;
+    min-width: 0;
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.apf-description-icon {
+
+    flex: 0 0 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--apf-primary-light);
+}
+
+.apf-description-icon svg {
+
+    width: 72px;
+    height: 72px;
+}
+
+
+/* ==============================
+   작품 활동 타임라인
+============================== */
+
+.apf-timeline {
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    padding-top: 4px;
+}
+
+.apf-timeline-item {
+
+    display: grid;
+    grid-template-columns: 64px 28px minmax(0, 1fr);
+
+    min-height: 58px;
+}
+
+.apf-timeline-year {
+
+    padding-top: 7px;
+
+    color: var(--apf-primary);
+
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.apf-timeline-marker {
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+}
+
+.apf-timeline-marker::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 15px;
+    bottom: -15px;
+    left: 50%;
+
+    width: 1px;
+
+    transform: translateX(-50%);
+
+    background-color: var(--apf-primary-light);
+}
+
+.apf-timeline-item:last-child
+.apf-timeline-marker::before {
+
+    display: none;
+}
+
+.apf-timeline-dot {
+
+    position: relative;
+    z-index: 1;
+
+    width: 11px;
+    height: 11px;
+
+    margin-top: 10px;
+
+    border-radius: 50%;
+
+    background-color: var(--apf-primary);
+}
+
+.apf-timeline-content {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-width: 0;
+
+    gap: 12px;
+
+    margin-left: 12px;
+    padding: 6px 0 9px;
+
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.apf-timeline-item:last-child
+.apf-timeline-content {
+
+    border-bottom: none;
+}
+
+.apf-activity-info {
+
+    flex: 1;
+    min-width: 0;
+}
+
+.apf-activity-title {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 3px 9px;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.apf-activity-title span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.apf-activity-place {
+
+    color: #555;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.apf-activity-period {
+
+    flex-shrink: 0;
+
+    color: #777;
+
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+
+/* ==============================
+   작품 리스트
+============================== */
+
+.apf-artwork-list {
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    width: 100%;
+
+    gap: 18px;
+}
+
+.apf-artwork-card {
+
+    width: 100%;
+    min-width: 0;
+
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+}
+
+.apf-artwork-image-wrap {
+
+    position: relative;
+
+    width: 100%;
+}
+
+.apf-artwork-image-button {
+
+    display: block;
+
+    width: 100%;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+}
+
+.apf-artwork-image {
+
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 3 / 2;
+
+    object-fit: cover;
+}
+
+.apf-artwork-placeholder {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    aspect-ratio: 3 / 2;
+
+    background-color: #f5f3f7;
+    color: #bcb1c5;
+
+    font-size: 36px;
+}
+
+.apf-like-button {
+
+    position: absolute;
+
+    top: 9px;
+    right: 9px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+    color: #fff;
+
+    font-size: 27px;
+
+    filter: drop-shadow(
+        0 1px 3px rgba(0, 0, 0, 0.35)
+    );
+
+    cursor: pointer;
+}
+
+.apf-like-button.active {
+    color: #ef466d;
+}
+
+.apf-artwork-info {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 10px 12px;
+
+    border: none;
+
+    color: #333;
+    background: #fff;
+
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: left;
+
+    overflow-wrap: anywhere;
+
+    cursor: pointer;
+}
+
+.apf-artwork-title {
+
+    width: 100%;
+    min-width: 0;
+
+    margin-bottom: 2px;
+
+    color: #111;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* ==============================
+   등록된 데이터 없음
+============================== */
+
+.apf-empty {
+
+    padding: 22px 8px;
+
+    color: #999;
+
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* ==============================
+   모바일 반응형
+============================== */
+
+@media (max-width: 576px) {
+
+    /* 모달 전체 화면 */
+
+    .apf-container .modal-dialog {
+
+        width: 100%;
+        max-width: none;
+
+        height: 100vh;
+        height: 100dvh;
+
+        margin: 0;
+        padding: 0;
+    }
+
+    .apf-container .modal-content {
+
+        width: 100%;
+        height: 100%;
+
+        border: none;
+        border-radius: 0;
+    }
+
+
+    /* 모달 상단 */
+
+    .apf-container .modal-header {
+
+        min-height: 44px;
+
+        padding: 6px 10px;
+    }
+
+    .apf-container .modal-header .btn {
+
+        width: 32px;
+        height: 32px;
+
+        font-size: 22px;
+    }
+
+
+    /* 모달 본문 */
+
+    .apf-container .modal-body {
+
+        width: 100%;
+
+        margin: 0;
+        padding: 8px 10px 18px;
+    }
+
+
+    /* 작가 기본정보 */
+
+    .apf-profile {
+
+        gap: 18px;
+
+        padding: 4px 6px;
+        margin-bottom: 15px;
+    }
+
+    .apf-profile-image-wrap {
+
+        width: 100px;
+        height: 100px;
+    }
+
+    .apf-profile-info {
+        gap: 5px;
+    }
+
+    .apf-artist-name {
+        font-size: 23px;
+    }
+
+    .apf-artist-type {
+        font-size: 13px;
+    }
+
+    .apf-artist-location {
+        font-size: 12px;
+    }
+
+    .apf-profile-stats {
+
+        gap: 10px;
+
+        font-size: 13px;
+    }
+
+    .apf-stat-item {
+        gap: 5px;
+    }
+
+    .apf-stat-item svg {
+        font-size: 18px;
+    }
+
+
+    /* 공통 섹션 */
+
+    .apf-section {
+
+        width: 100%;
+
+        padding: 13px;
+        margin-bottom: 10px;
+
+        border-radius: 13px;
+    }
+
+    .apf-section-title {
+        font-size: 16px;
+    }
+
+    .apf-view-all {
+        font-size: 12px;
+    }
+
+
+    /* SNS 링크 */
+
+    .apf-sns-list {
+        gap: 5px;
+    }
+
+    .apf-sns-item {
+        flex-basis: 59px;
+    }
+
+    .apf-sns-icon {
+
+        width: 39px;
+        height: 39px;
+
+        font-size: 23px;
+    }
+
+    .apf-sns-name {
+        font-size: 10px;
+    }
+
+
+    /* 자기소개 / 작품 설명 */
+
+    .apf-description-layout {
+        gap: 10px;
+    }
+
+    .apf-description {
+
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .apf-description-icon {
+        flex-basis: 45px;
+    }
+
+    .apf-description-icon svg {
+
+        width: 40px;
+        height: 40px;
+    }
+
+
+    /* 작품 활동 내역 */
+
+    .apf-timeline-item {
+
+        grid-template-columns: 42px 18px minmax(0, 1fr);
+
+        min-height: 68px;
+    }
+
+    .apf-timeline-year {
+        font-size: 13px;
+    }
+
+    .apf-timeline-dot {
+
+        width: 9px;
+        height: 9px;
+    }
+
+    .apf-timeline-content {
+
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+
+        gap: 3px;
+
+        margin-left: 7px;
+    }
+
+    .apf-activity-title {
+
+        gap: 3px 6px;
+
+        font-size: 12px;
+    }
+
+    .apf-activity-place {
+        font-size: 11px;
+    }
+
+    .apf-activity-period {
+        font-size: 10px;
+    }
+
+
+    /* 작품 리스트 */
+
+    .apf-artwork-list {
+
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        gap: 8px;
+    }
+
+    .apf-artwork-card {
+        border-radius: 8px;
+    }
+
+    .apf-artwork-image,
+    .apf-artwork-placeholder {
+
+        aspect-ratio: 1 / 1;
+    }
+
+    .apf-artwork-info {
+
+        padding: 7px;
+
+        font-size: 10px;
+    }
+
+    .apf-artwork-title {
+        font-size: 12px;
+    }
+
+    .apf-like-button {
+
+        top: 5px;
+        right: 5px;
+
+        width: 24px;
+        height: 24px;
+
+        font-size: 21px;
+    }
+}

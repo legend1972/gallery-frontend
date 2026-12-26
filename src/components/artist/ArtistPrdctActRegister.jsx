@@ -1,4 +1,4 @@
-import { Button, Card, Col, Container, Form, Image, Modal, Row } from "react-bootstrap";
+import { Button, Col, Form, Image, Modal, Row } from "react-bootstrap";
 import * as Bs from "react-icons/bs";
 import "./activity.css";
 import { useEffect, useState } from "react";
@@ -154,7 +154,7 @@ export default function ArtistPrdctActRegister({prdctActNo = null, prdctSn = 0, 
     /**
      * 작품활동 파일 DTO 및 기존 이미지 파일 혹은 선택 이미지 파일
      */
-    const [reprsntPrdctFileDtls, setReprsntPrdctFileDtls] = useState(null); // 기존 작품활동 파일 DTO
+    const [reprsntFileDtls, setReprsntFileDtls] = useState(null); // 기존 작품활동 파일 DTO
     
     //기관주최 리스트
     const [insttAuspcOutDtoList, setInsttAuspcOutDtoList] = useState([]);
@@ -209,6 +209,7 @@ export default function ArtistPrdctActRegister({prdctActNo = null, prdctSn = 0, 
      * 대표 작품 파일 변경 처리
      */
     const handlePrdctActReprsntFileChange = (e) => {
+        console.log("시작");
         const file = e.target.files?.[0];
         if(!file) return;
 
@@ -221,7 +222,9 @@ export default function ArtistPrdctActRegister({prdctActNo = null, prdctSn = 0, 
 
         registerBlob(image.preview);
 
-        setReprsntPrdctFileDtls(image);
+        console.log(image);
+
+        setReprsntFileDtls(image);
 
         e.target.value = "";
     };
@@ -618,9 +621,9 @@ export default function ArtistPrdctActRegister({prdctActNo = null, prdctSn = 0, 
         /**
          * 작품활동 대표 파일
          */
-        if(reprsntPrdctFileDtls?.localFile) {
+        if(reprsntFileDtls?.localFile) {
             addFile(
-                reprsntPrdctFileDtls.localFile,
+                reprsntFileDtls.localFile,
                 "REPRESENTATIVE"
             );
         }
@@ -776,8 +779,8 @@ export default function ArtistPrdctActRegister({prdctActNo = null, prdctSn = 0, 
          * 작품활동 이미지 파일
          */
         //작품활동 대표 이미지 파일 삭제
-        const oldRepresentative = original.reprsntPrdctFileDtls;
-        const newRepresentative = reprsntPrdctFileDtls ?? null;
+        const oldRepresentative = original.reprsntFileDtls;
+        const newRepresentative = reprsntFileDtls ?? null;
         
         if(!isSameImage(oldRepresentative, newRepresentative)) {
             deleteFile(oldRepresentative);
@@ -1044,7 +1047,7 @@ export default function ArtistPrdctActRegister({prdctActNo = null, prdctSn = 0, 
                     setPrdctAct(serverForm);
 
                     //작품활동의 대표작품이미지
-                    setReprsntPrdctFileDtls(createExistingImage(responseData.reprsntPrdctFileDtls) ?? null);
+                    setReprsntFileDtls(createExistingImage(responseData.reprsntPrdctFileDtls) ?? null);
 
                     //작품활동의 활동유형 리스트의 이미지
                     const actTyResponse = (responseData.actTyFileDtlsList ?? []).map(createExistingImage);
@@ -1068,7 +1071,7 @@ export default function ArtistPrdctActRegister({prdctActNo = null, prdctSn = 0, 
                     //변경 전 데이터 보존
                     originalRef.current = {
                         prdctAct: structuredClone(serverForm),
-                        reprsntPrdctFileDtls: createExistingImage(responseData.reprsntPrdctFileDtls),
+                        reprsntFileDtls: createExistingImage(responseData.reprsntPrdctFileDtls),
                         actTyFileDtlsList: actTyResponse.map((prev) => ({...prev})),
                         insttAuspcOutDtoList: insttList.map((prev) => ({
                             ...prev,
@@ -1086,7 +1089,7 @@ export default function ArtistPrdctActRegister({prdctActNo = null, prdctSn = 0, 
                 setRoleList([]);
                 setImageTyList([]);
                 setPrdctAct(createPrdctAct());
-                setReprsntPrdctFileDtls(null);
+                setReprsntFileDtls(null);
                 setActTyFileDtlsList([]);
                 setInsttAuspcOutDtoList([]);
                 originalRef.current = null;
@@ -1180,13 +1183,13 @@ export default function ArtistPrdctActRegister({prdctActNo = null, prdctSn = 0, 
                                             </Col>
                                             <Col md={9}>
                                                 <ImageUploadBox
-                                                    inputId="reprsntPrdctFileNo"
+                                                    inputId="reprsntPrdctFile"
                                                     icon="bi-camera"
                                                     title="대표작품이미지"
                                                     desc={["JPG, PNG (권장 사이즈: 800x800px 이상)", "최대 5MB"]}
-                                                    image={reprsntPrdctFileDtls?.localFile ?? ""}
-                                                    existingFileUrl={reprsntPrdctFileDtls?.preview ?? ""} //서버에서 받은 파일 정보 (api/file/파일번호/순번)
-                                                    fileNo={reprsntPrdctFileDtls?.fileNo ?? ""} //파일번호
+                                                    image={reprsntFileDtls?.localFile ?? ""}
+                                                    existingFileUrl={reprsntFileDtls?.preview ?? ""} //서버에서 받은 파일 정보 (api/file/파일번호/순번)
+                                                    fileNo={reprsntFileDtls?.fileNo ?? ""} //파일번호
                                                     onChange={handlePrdctActReprsntFileChange}
                                                 />
                                                 <p className="form-hint">* 대표 작품 이미지는 전시를 소개하는 썸네일로 사용됩니다.</p>

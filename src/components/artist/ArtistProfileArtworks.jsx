@@ -5,6 +5,9 @@ import ArtistPrdctRegister from "./ArtistPrdctRegister";
 import { useEffect, useRef, useState } from "react";
 import api from "../../api/api";
 import "./ArtistProfileArtworks.css";
+import { getCodeNm } from "../../utils/commonUtils";
+
+const UNIT = "UNIT";
 
 export default function ArtistProfileArtworks({onPrev, onNext}) {
 
@@ -14,7 +17,7 @@ export default function ArtistProfileArtworks({onPrev, onNext}) {
 
     const [showPrdct, setShowPrdct] = useState(false);
 
-    const unit = useRef("UNIT");
+    // const unit = useRef("UNIT");
     const [unitList, setUnitList] = useState([]);
 
     const [prdctListList, setPrdctListList] = useState([]);
@@ -175,7 +178,7 @@ export default function ArtistProfileArtworks({onPrev, onNext}) {
     const getListPrdctListEtc = async () => {
         try {
             const [unitResponse, prdctListResponse] = await Promise.all([
-                api.get("/codes/" + unit.current),
+                api.get("/codes/" + UNIT),
                 api.get("/prdct/list/list")
             ]);
 
@@ -215,7 +218,7 @@ export default function ArtistProfileArtworks({onPrev, onNext}) {
                     </strong>
                 </div>
                 <section className="artworks-section">
-                    <div>
+                    <div className="artworks-section-inner">
                         {prdctListList.length === 0 ? (
                             <div className="artworks-empty">
                                 <FiAlertCircle size={36} />
@@ -279,7 +282,7 @@ export default function ArtistProfileArtworks({onPrev, onNext}) {
                                                 {item.mnfctTechnic}
                                             </div>
                                             <div>
-                                                {item.mgBegin} x {item.mgEnd} {unitList.find(unit => unit.code === item.unitCode)?.codeNm}
+                                                {item.mgBegin} x {item.mgEnd} {getCodeNm(unitList, item.unitCode)}
                                             </div>
                                         </div>
                                         <div className="artwork-representative">

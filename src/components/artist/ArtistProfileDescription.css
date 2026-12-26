@@ -1,0 +1,677 @@
+/* ==========================================
+   작품 설명 페이지
+========================================== */
+
+.artist-profile-description {
+    width: 100%;
+    max-width: 980px;
+
+    margin: 0 auto;
+
+    padding: 30px 40px 45px;
+
+    background: #ffffff;
+}
+
+
+/* ==========================================
+   작품 설명 제목
+========================================== */
+
+.artist-profile-description h1 {
+    margin: 0 0 18px;
+
+    color: #111;
+
+    font-size: 31px;
+
+    font-weight: 700;
+}
+
+.artist-profile-description > p {
+    margin: 0 0 30px;
+
+    color: #444;
+
+    font-size: 17px;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   대표 작품 영역
+========================================== */
+
+.artist-profile-description .form-section {
+    width: 100%;
+
+    margin-top: 24px;
+
+    padding: 24px;
+
+    border: 1px solid #e6e6e9;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+}
+
+
+/* ==========================================
+   작품 활동
+========================================== */
+
+.profile-description-activity {
+    width: 100%;
+
+    margin-top: 28px;
+}
+
+
+/* 제목 */
+
+.activity-title-area {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    margin-bottom: 14px;
+}
+
+.activity-title-area > div {
+    position: relative;
+}
+
+.activity-title-area .section-title {
+    display: inline-flex;
+
+    margin: 0;
+}
+
+.activity-title-area h2,
+.activity-title-area h3 {
+    display: inline;
+
+    margin: 0;
+
+    color: #111;
+
+    font-size: 20px;
+
+    font-weight: 700;
+}
+
+
+/* 선택 표시 */
+
+.activity-optional {
+    margin-left: 6px;
+
+    color: #555;
+
+    font-size: 16px;
+
+    font-weight: 400;
+}
+
+
+/* 안내 문구 */
+
+.activity-title-area p {
+    margin: 8px 0 0;
+
+    color: #555;
+
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   작품 활동 목록
+========================================== */
+
+.activity-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+
+    margin-top: 18px;
+}
+
+
+/* 한 행 */
+
+.activity-item {
+    display: grid;
+
+    grid-template-columns:
+        100px
+        minmax(0, 1fr)
+        42px;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+
+/* 연도 */
+
+.activity-year {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 52px;
+
+    padding: 0 15px;
+
+    border: 1px solid #e2e2e6;
+
+    border-radius: 26px;
+
+    background: #ffffff;
+
+    color: #222;
+
+    font-size: 17px;
+
+    white-space: nowrap;
+}
+
+
+/* 활동 내용 */
+
+.activity-content {
+    display: flex;
+
+    align-items: center;
+
+    min-width: 0;
+
+    min-height: 52px;
+
+    padding: 0 20px;
+
+    overflow: hidden;
+
+    border: 1px solid #e2e2e6;
+
+    border-radius: 26px;
+
+    background: #ffffff;
+
+    color: #222;
+
+    font-size: 16px;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+
+/* 삭제 버튼 */
+
+.activity-delete-button {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 32px;
+
+    height: 32px;
+
+    padding: 0;
+
+    border: 1.5px solid #f14343;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    color: #f14343;
+
+    font-size: 23px;
+
+    font-weight: 300;
+
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.activity-delete-button:hover {
+    background: #fff5f5;
+}
+
+
+/* ==========================================
+   활동 추가
+========================================== */
+
+.activity-add-button {
+    display: flex !important;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    height: 50px;
+
+    margin-top: 18px;
+
+    border: 1px solid #582295 !important;
+
+    border-radius: 8px !important;
+
+    background: #ffffff !important;
+
+    color: #562092 !important;
+
+    font-size: 17px !important;
+
+    font-weight: 700 !important;
+}
+
+.activity-add-button:hover {
+    border-color: #471675 !important;
+
+    background: #faf8ff !important;
+
+    color: #471675 !important;
+}
+
+
+/* ==========================================
+   작품 활동 없음
+========================================== */
+
+.activity-empty {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 90px;
+
+    margin-top: 15px;
+
+    border: 1px dashed #dadade;
+
+    border-radius: 10px;
+
+    color: #888;
+
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   하단 이전 / 다음
+========================================== */
+
+.artist-profile-description .bottom-button-area {
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        1fr;
+
+    gap: 28px;
+
+    width: 100%;
+
+    margin-top: 28px;
+}
+
+
+.artist-profile-description .cancel-button,
+.artist-profile-description .next-button {
+    width: 100%;
+
+    height: 62px;
+
+    border-radius: 9px !important;
+
+    font-size: 20px !important;
+
+    font-weight: 700 !important;
+}
+
+
+/* 이전 */
+
+.artist-profile-description .cancel-button {
+    border: 1px solid #562092 !important;
+
+    background: #ffffff !important;
+
+    color: #562092 !important;
+}
+
+.artist-profile-description .cancel-button:hover {
+    background: #faf8ff !important;
+}
+
+
+/* 다음 */
+
+.artist-profile-description .next-button {
+    border: 1px solid #51208c !important;
+
+    background: #51208c !important;
+
+    color: #ffffff !important;
+}
+
+.artist-profile-description .next-button:hover {
+    border-color: #40146f !important;
+
+    background: #40146f !important;
+}
+
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media (max-width: 768px) {
+
+    .artist-profile-description {
+        padding:
+            25px
+            16px
+            35px;
+    }
+
+
+    .artist-profile-description h1 {
+        font-size: 26px;
+    }
+
+
+    .artist-profile-description > p {
+        font-size: 14px;
+    }
+
+
+    .activity-title-area h2,
+    .activity-title-area h3 {
+        font-size: 18px;
+    }
+
+
+    .activity-title-area p {
+        font-size: 13px;
+    }
+
+
+    .activity-item {
+        grid-template-columns:
+            75px
+            minmax(0, 1fr)
+            34px;
+
+        gap: 6px;
+    }
+
+
+    .activity-year {
+        min-height: 44px;
+
+        padding: 0 10px;
+
+        font-size: 14px;
+    }
+
+
+    .activity-content {
+        min-height: 44px;
+
+        padding: 0 14px;
+
+        font-size: 13px;
+    }
+
+
+    .activity-delete-button {
+        width: 29px;
+
+        height: 29px;
+
+        font-size: 20px;
+    }
+
+
+    .activity-add-button {
+        height: 47px;
+
+        font-size: 15px !important;
+    }
+
+
+    .artist-profile-description
+    .bottom-button-area {
+        gap: 12px;
+    }
+
+
+    .artist-profile-description
+    .cancel-button,
+    .artist-profile-description
+    .next-button {
+        height: 55px;
+
+        font-size: 17px !important;
+    }
+}
+
+/* ========================================
+   작품활동 삭제 확인 모달
+======================================== */
+
+/* 모달 전체 */
+.prdct-act-delete-modal .modal-dialog {
+    max-width: 480px;
+    margin: 16px auto;
+}
+
+/* 모달 박스 */
+.prdct-act-delete-modal .modal-content {
+    border: 1px solid #e8e8e8;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 12px 38px rgba(0, 0, 0, 0.13);
+    overflow: hidden;
+}
+
+/* 모달 본문 */
+.prdct-act-delete-modal .modal-body {
+    position: relative;
+    padding: 42px 32px 32px;
+    text-align: center;
+}
+
+/* 닫기 버튼 */
+.delete-modal-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #222;
+    cursor: pointer;
+}
+
+.delete-modal-close:hover {
+    color: #777;
+}
+
+/* 경고 아이콘 영역 */
+.delete-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 24px;
+
+    border-radius: 50%;
+    background-color: #fff0f1;
+    color: #c81020;
+}
+
+/* 제목 */
+.delete-modal-title {
+    margin: 0 0 20px;
+    color: #111;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* 삭제 대상 메시지 */
+.delete-modal-message {
+    margin-bottom: 18px;
+    color: #171717;
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.delete-modal-message strong {
+    font-weight: 600;
+}
+
+/* 안내 문구 */
+.delete-modal-description {
+    margin: 0 0 32px;
+    color: #747b8d;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* 버튼 영역 */
+.delete-modal-actions {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+/* 버튼 공통 */
+.delete-modal-actions .btn {
+    flex: 1;
+    min-width: 0;
+    min-height: 54px;
+
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 700;
+
+    transition: background-color 0.2s;
+}
+
+/* 취소 버튼 */
+.delete-modal-cancel-btn {
+    border: 1px solid #55239a !important;
+    background-color: #fff !important;
+    color: #55239a !important;
+}
+
+.delete-modal-cancel-btn:hover {
+    background-color: #f5efff !important;
+}
+
+/* 삭제하기 버튼 */
+.delete-modal-confirm-btn {
+    border: 1px solid #d20b1b !important;
+    background-color: #d20b1b !important;
+    color: #fff !important;
+}
+
+.delete-modal-confirm-btn:hover {
+    background-color: #b60917 !important;
+}
+
+/* 삭제 처리 중 */
+.delete-modal-actions .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   모바일 화면
+======================================== */
+
+@media (max-width: 576px) {
+
+    .prdct-act-delete-modal .modal-dialog {
+        max-width: calc(100% - 32px);
+        margin: 16px auto;
+    }
+
+    .prdct-act-delete-modal .modal-content {
+        border-radius: 18px;
+    }
+
+    .prdct-act-delete-modal .modal-body {
+        padding: 40px 22px 26px;
+    }
+
+    .delete-modal-icon {
+        width: 76px;
+        height: 76px;
+        margin-bottom: 20px;
+    }
+
+    .delete-modal-icon svg {
+        width: 36px;
+        height: 36px;
+    }
+
+    .delete-modal-title {
+        font-size: 21px;
+        margin-bottom: 16px;
+    }
+
+    .delete-modal-message {
+        font-size: 15px;
+    }
+
+    .delete-modal-description {
+        font-size: 13px;
+        margin-bottom: 28px;
+    }
+
+    .delete-modal-actions {
+        gap: 10px;
+    }
+
+    .delete-modal-actions .btn {
+        min-height: 48px;
+        font-size: 15px;
+    }
+}

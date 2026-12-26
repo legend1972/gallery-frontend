@@ -23,8 +23,12 @@
 ======================================== */
 
 .artworks-title-area {
+    width: 100%;
+
     margin-top: 15px;
     margin-bottom: 28px;
+
+    text-align: left;
 }
 
 .artworks-title-area h1 {
@@ -34,6 +38,8 @@
 
     font-size: 31px;
     font-weight: 700;
+
+    text-align: left;
 }
 
 .artworks-title-area p {
@@ -43,15 +49,18 @@
 
     font-size: 17px;
     line-height: 1.5;
+
+    text-align: left;
 }
 
 
 /* ========================================
-   안내
+   대표 작품 안내
 ======================================== */
 
 .artworks-guide {
     display: flex;
+
     align-items: center;
 
     gap: 16px;
@@ -69,6 +78,8 @@
     background: #fcfaff;
 
     color: #542493;
+
+    text-align: left;
 }
 
 .artworks-guide svg {
@@ -84,104 +95,237 @@
 
 
 /* ========================================
-   작품 목록
+   작품 목록 전체
 ======================================== */
 
 .artworks-section {
+    display: block;
+
     width: 100%;
+
+    margin: 0;
+
+    padding: 0;
+
+    text-align: left;
 }
 
-.artworks-list {
+
+/*
+ * JSX에
+ *
+ * <section className="artworks-section">
+ *     <div>
+ *
+ * 구조가 있기 때문에
+ * 클래스 없는 div도 강제로 전체 폭 적용
+ */
+.artworks-section > div {
+    display: block;
+
     width: 100%;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+
+.artworks-section-inner {
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+
+.artworks-list {
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    align-items: stretch !important;
+
+    width: 100% !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
 }
 
 
 /* ========================================
    작품 카드
 
-   FiMenu 삭제 후
-
-   이미지
-   작품정보
-   대표작품
-   삭제
-
-   4개 영역
+   이미지 | 작품정보 | 대표작품 + 삭제
 ======================================== */
 
-.artwork-card {
-    display: grid;
+.profile-artworks-page .artwork-card {
+    display: grid !important;
 
     grid-template-columns:
         140px
-        minmax(220px, 1fr)
-        125px
-        45px;
+        minmax(0, 1fr)
+        auto !important;
 
-    align-items: center;
+    grid-template-rows:
+        1fr !important;
 
-    gap: 20px;
+    align-items: center !important;
 
-    min-height: 160px;
+    gap: 20px !important;
 
-    padding: 12px 20px;
+    width: 100% !important;
+
+    min-width: 0 !important;
+
+    min-height: 160px !important;
+
+    margin: 0 !important;
+
+    padding: 12px 20px !important;
 
     border: 1px solid #e5e5e8 !important;
 
     border-radius: 12px !important;
 
-    background: #ffffff;
+    background: #ffffff !important;
 
     box-shadow: none !important;
+
+    text-align: left !important;
+
+    cursor: grab;
+
+    user-select: none;
+
+    overflow: hidden;
+
+    flex-direction: unset !important;
+
+    transition:
+        opacity 0.15s ease,
+        transform 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
 }
 
 
 /*
- * Card 사이에 간격 없이
- * 이미지처럼 이어지는 형태
+ * 카드 간격
  */
-.artwork-card + .artwork-card {
-    margin-top: 0;
+.profile-artworks-page .artwork-card + .artwork-card {
+    margin-top: 0 !important;
+}
+
+
+/*
+ * Bootstrap Card 내부 요소 영향 방지
+ */
+.profile-artworks-page .artwork-card > * {
+    min-width: 0;
+}
+
+
+/*
+ * 드래그 커서
+ */
+.profile-artworks-page .artwork-card:active {
+    cursor: grabbing;
 }
 
 
 /* ========================================
-   이미지
+   작품 이미지 영역
 ======================================== */
 
-.artwork-image-area {
-    width: 140px;
-    height: 135px;
+.profile-artworks-page .artwork-image-area {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
 
-    flex-shrink: 0;
-}
+    display: block !important;
 
-.artwork-image {
-    display: block;
+    width: 140px !important;
+    height: 135px !important;
 
-    width: 100%;
-    height: 100%;
+    min-width: 140px !important;
 
-    border-radius: 12px;
+    margin: 0 !important;
 
-    object-fit: cover;
-}
+    padding: 0 !important;
 
-.artwork-no-image {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    justify-self: start !important;
 
-    width: 100%;
-    height: 100%;
+    align-self: center !important;
+
+    overflow: hidden;
 
     border-radius: 12px;
 
-    background: #f2f2f4;
+    background: #f3f3f5;
+}
+
+
+/* 작품 이미지 */
+
+.profile-artworks-page .artwork-image {
+    display: block !important;
+
+    width: 140px !important;
+    height: 135px !important;
+
+    min-width: 140px !important;
+    min-height: 135px !important;
+
+    max-width: 140px !important;
+    max-height: 135px !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    border-radius: 12px !important;
+
+    object-fit: cover !important;
+
+    object-position: center !important;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+}
+
+
+/* 이미지 없음 */
+
+.profile-artworks-page .artwork-no-image {
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    width: 140px !important;
+    height: 135px !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    border-radius: 12px;
+
+    background: #f3f3f5;
 
     color: #999;
 
     font-size: 13px;
+
+    text-align: center;
 }
 
 
@@ -189,30 +333,67 @@
    작품 정보
 ======================================== */
 
-.artwork-info {
-    display: flex;
-    flex-direction: column;
+.profile-artworks-page .artwork-info {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
 
-    justify-content: center;
+    display: flex !important;
 
-    gap: 4px;
+    flex-direction: column !important;
 
-    min-width: 0;
+    align-items: flex-start !important;
+
+    justify-content: center !important;
+
+    gap: 4px !important;
+
+    width: 100% !important;
+
+    min-width: 0 !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
 
     color: #111;
 
     font-size: 16px;
 
     line-height: 1.3;
+
+    text-align: left !important;
 }
 
-.artwork-name {
-    margin-bottom: 5px;
+
+.profile-artworks-page .artwork-info > div {
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 0;
+
+    text-align: left !important;
+}
+
+
+/* 작품명 */
+
+.profile-artworks-page .artwork-name {
+    width: 100%;
+
+    margin: 0 0 5px !important;
 
     overflow: hidden;
 
-    font-size: 21px;
-    font-weight: 700;
+    color: #111;
+
+    font-size: 21px !important;
+
+    font-weight: 700 !important;
+
+    text-align: left;
 
     text-overflow: ellipsis;
 
@@ -221,21 +402,55 @@
 
 
 /* ========================================
-   대표 작품
+   대표 작품 + 삭제 영역
 ======================================== */
 
-.artwork-representative {
-    display: flex;
+.profile-artworks-page .artwork-representative {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
 
-    align-items: center;
+    display: flex !important;
 
-    justify-content: center;
+    flex-direction: row !important;
+
+    align-items: center !important;
+
+    justify-content: flex-end !important;
+
+    gap: 24px !important;
+
+    width: auto !important;
+
+    min-width: 165px;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    justify-self: end !important;
+
+    align-self: center !important;
 }
 
-.representative-btn {
+
+/* ========================================
+   대표 작품 버튼
+======================================== */
+
+.profile-artworks-page .representative-btn {
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    flex-shrink: 0 !important;
+
     min-width: 100px !important;
 
-    height: 38px;
+    height: 38px !important;
+
+    margin: 0 !important;
 
     padding: 0 12px !important;
 
@@ -249,12 +464,19 @@
 
     font-size: 14px !important;
 
-    font-weight: 500;
+    font-weight: 500 !important;
 
-    white-space: nowrap;
+    line-height: 1 !important;
+
+    white-space: nowrap !important;
+
+    box-shadow: none !important;
+
+    cursor: pointer;
 }
 
-.representative-btn:hover {
+
+.profile-artworks-page .representative-btn:hover {
     border-color: #6734ab !important;
 
     background: #faf8ff !important;
@@ -262,69 +484,118 @@
     color: #53208f !important;
 }
 
-.representative-btn.active {
+
+.profile-artworks-page .representative-btn.active {
     border-color: #6734ab !important;
 
     background: #ffffff !important;
 
     color: #53208f !important;
 
-    font-weight: 600;
+    font-weight: 600 !important;
+}
+
+
+.profile-artworks-page .representative-btn.active:hover {
+    background: #faf8ff !important;
 }
 
 
 /* ========================================
-   삭제
+   삭제 버튼
 ======================================== */
 
-.artwork-delete {
-    display: flex;
+.profile-artworks-page .artwork-delete {
+    display: flex !important;
 
-    align-items: center;
+    align-items: center !important;
 
-    justify-content: center;
+    justify-content: center !important;
 
-    padding: 0;
+    flex:
+        0
+        0
+        auto !important;
 
-    border: 0;
+    width: 35px !important;
 
-    background: transparent;
+    height: 35px !important;
 
-    color: #686e77;
+    min-width: 35px !important;
 
-    font-size: 26px;
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    border: 0 !important;
+
+    background: transparent !important;
+
+    color: #686e77 !important;
+
+    font-size: 24px !important;
+
+    box-shadow: none !important;
 
     cursor: pointer;
 }
 
-.artwork-delete:hover {
-    color: #dc3545;
+
+.profile-artworks-page .artwork-delete:hover {
+    border: 0 !important;
+
+    background: transparent !important;
+
+    color: #dc3545 !important;
+
+    box-shadow: none !important;
+}
+
+
+.profile-artworks-page .artwork-delete:focus,
+.profile-artworks-page .artwork-delete:active {
+    border: 0 !important;
+
+    outline: 0 !important;
+
+    background: transparent !important;
+
+    box-shadow: none !important;
 }
 
 
 /* ========================================
-   작품 없음
+   작품이 없는 경우
 ======================================== */
 
 .artworks-empty {
     display: flex;
+
     flex-direction: column;
 
     align-items: center;
+
     justify-content: center;
+
+    width: 100%;
 
     min-height: 250px;
 
-    margin-bottom: 20px;
+    margin: 0 0 20px;
+
+    padding: 30px;
 
     border: 1px solid #e5e5e8;
 
     border-radius: 12px;
 
+    background: #ffffff;
+
     color: #777;
 
     text-align: center;
 }
+
 
 .artworks-empty svg {
     margin-bottom: 15px;
@@ -332,38 +603,45 @@
     color: #6c3caf;
 }
 
+
 .artworks-empty p {
     margin: 0 0 6px;
 
     color: #333;
 
     font-size: 18px;
+
     font-weight: 600;
 }
 
+
 .artworks-empty span {
+    color: #777;
+
     font-size: 14px;
 }
 
 
 /* ========================================
-   작품 추가
+   작품 추가 버튼
 ======================================== */
 
 .artwork-add-button {
     display: flex !important;
 
-    align-items: center;
+    align-items: center !important;
 
-    justify-content: center;
+    justify-content: center !important;
 
     gap: 12px;
 
-    width: 100%;
+    width: 100% !important;
 
     height: 72px;
 
     margin-top: 16px;
+
+    padding: 0 20px;
 
     border: 1px solid #5b249b !important;
 
@@ -376,11 +654,24 @@
     font-size: 20px !important;
 
     font-weight: 700 !important;
+
+    box-shadow: none !important;
 }
 
+
 .artwork-add-button:hover {
+    border-color: #51208f !important;
+
     background: #faf8ff !important;
+
+    color: #51208f !important;
 }
+
+
+.artwork-add-button:focus {
+    box-shadow: none !important;
+}
+
 
 .artwork-add-button:disabled {
     border-color: #dddddd !important;
@@ -392,6 +683,7 @@
     opacity: 1;
 }
 
+
 .artwork-add-button .plus {
     font-size: 30px;
 
@@ -402,7 +694,7 @@
 
 
 /* ========================================
-   최대 등록 건수
+   최대 작품 등록 건수
 ======================================== */
 
 .artwork-max-text {
@@ -411,11 +703,24 @@
     color: #444;
 
     font-size: 15px;
+
+    text-align: left;
 }
 
 
 /* ========================================
-   하단 버튼
+   경고 Alert
+======================================== */
+
+.profile-artworks-container .alert {
+    width: 100%;
+
+    border-radius: 8px;
+}
+
+
+/* ========================================
+   하단 이전 / 다음
 ======================================== */
 
 .bottom-button-area {
@@ -427,8 +732,11 @@
 
     gap: 28px;
 
+    width: 100%;
+
     margin-top: 45px;
 }
+
 
 .prev-button,
 .next-button {
@@ -441,6 +749,8 @@
     font-size: 20px !important;
 
     font-weight: 700 !important;
+
+    box-shadow: none !important;
 }
 
 
@@ -454,8 +764,13 @@
     color: #51208f !important;
 }
 
+
 .prev-button:hover {
+    border-color: #51208f !important;
+
     background: #faf8ff !important;
+
+    color: #51208f !important;
 }
 
 
@@ -469,10 +784,240 @@
     color: #ffffff !important;
 }
 
+
 .next-button:hover {
     border-color: #421673 !important;
 
     background: #421673 !important;
+
+    color: #ffffff !important;
+}
+
+
+/* ========================================
+   Drag & Drop
+======================================== */
+
+/*
+ * 드래그 중인 카드
+ */
+.profile-artworks-page .artwork-card.dragging {
+    opacity: 0.45;
+
+    transform: scale(0.99);
+
+    border-color: #8a62be !important;
+
+    box-shadow:
+        0 3px 12px
+        rgba(81, 32, 143, 0.08)
+        !important;
+}
+
+
+/*
+ * 이동 대상 카드
+ */
+.profile-artworks-page .artwork-card.drag-over {
+    border-color: #5b249b !important;
+
+    box-shadow:
+        0 0 0 2px
+        rgba(
+            91,
+            36,
+            155,
+            0.1
+        ) !important;
+
+    transform:
+        translateY(2px);
+}
+
+
+/* ========================================
+   작품 삭제 Modal
+======================================== */
+
+.prdct-act-delete-modal .modal-dialog {
+    max-width: 440px;
+}
+
+
+.prdct-act-delete-modal .modal-content {
+    overflow: hidden;
+
+    border: 0;
+
+    border-radius: 18px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 10px 40px
+        rgba(0, 0, 0, 0.15);
+}
+
+
+.prdct-act-delete-modal .modal-body {
+    position: relative;
+
+    padding:
+        38px
+        32px
+        32px;
+
+    text-align: center;
+}
+
+
+/* 모달 X */
+
+.delete-modal-close {
+    position: absolute;
+
+    top: 18px;
+    right: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #555;
+
+    cursor: pointer;
+}
+
+
+.delete-modal-close:hover {
+    color: #111;
+}
+
+
+/* 경고 아이콘 */
+
+.delete-modal-icon {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 78px;
+    height: 78px;
+
+    margin: 0 auto 18px;
+
+    border-radius: 50%;
+
+    background: #fff0f0;
+
+    color: #dc3545;
+}
+
+
+/* 제목 */
+
+.delete-modal-title {
+    margin: 0 0 18px;
+
+    color: #111;
+
+    font-size: 24px;
+
+    font-weight: 700;
+}
+
+
+/* 내용 */
+
+.delete-modal-message {
+    margin-bottom: 30px;
+
+    color: #555;
+
+    font-size: 16px;
+
+    line-height: 1.5;
+}
+
+
+.delete-modal-message strong {
+    color: #111;
+
+    font-weight: 700;
+}
+
+
+/* 버튼 */
+
+.delete-modal-actions {
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        1fr;
+
+    gap: 12px;
+}
+
+
+.delete-modal-cancel-btn,
+.delete-modal-confirm-btn {
+    width: 100%;
+
+    height: 48px;
+
+    border-radius: 9px !important;
+
+    font-size: 15px !important;
+
+    font-weight: 600 !important;
+
+    box-shadow: none !important;
+}
+
+
+.delete-modal-cancel-btn {
+    border: 1px solid #d9dce3 !important;
+
+    background: #ffffff !important;
+
+    color: #333 !important;
+}
+
+
+.delete-modal-cancel-btn:hover {
+    background: #f7f7f8 !important;
+}
+
+
+.delete-modal-confirm-btn {
+    border: 1px solid #dc3545 !important;
+
+    background: #dc3545 !important;
+
+    color: #ffffff !important;
+}
+
+
+.delete-modal-confirm-btn:hover {
+    border-color: #bd2938 !important;
+
+    background: #bd2938 !important;
 }
 
 
@@ -483,23 +1028,67 @@
 @media (max-width: 900px) {
 
     .profile-artworks-container {
-        padding: 30px 25px 40px;
+        padding:
+            30px
+            25px
+            40px;
     }
 
-    .artwork-card {
 
+    .profile-artworks-page .artwork-card {
         grid-template-columns:
             120px
-            minmax(180px, 1fr)
-            110px
-            40px;
+            minmax(0, 1fr)
+            auto !important;
 
-        gap: 14px;
+        gap: 14px !important;
+
+        min-height: 145px !important;
     }
 
-    .artwork-image-area {
-        width: 120px;
-        height: 120px;
+
+    .profile-artworks-page .artwork-image-area {
+        width: 120px !important;
+
+        height: 120px !important;
+
+        min-width: 120px !important;
+    }
+
+
+    .profile-artworks-page .artwork-image {
+        width: 120px !important;
+
+        height: 120px !important;
+
+        min-width: 120px !important;
+
+        min-height: 120px !important;
+
+        max-width: 120px !important;
+
+        max-height: 120px !important;
+    }
+
+
+    .profile-artworks-page .artwork-no-image {
+        width: 120px !important;
+
+        height: 120px !important;
+    }
+
+
+    .profile-artworks-page .artwork-representative {
+        min-width: 145px;
+
+        gap: 15px !important;
+    }
+
+
+    .profile-artworks-page .representative-btn {
+        min-width: 92px !important;
+
+        font-size: 13px !important;
     }
 
 }
@@ -521,11 +1110,17 @@
 
     /* 제목 */
 
+    .artworks-title-area {
+        margin-bottom: 22px;
+    }
+
+
     .artworks-title-area h1 {
         margin-bottom: 15px;
 
         font-size: 26px;
     }
+
 
     .artworks-title-area p {
         font-size: 14px;
@@ -537,113 +1132,149 @@
     .artworks-guide {
         min-height: 60px;
 
-        padding: 12px 16px;
+        padding:
+            12px
+            16px;
 
         gap: 10px;
     }
+
+
+    .artworks-guide svg {
+        font-size: 20px;
+    }
+
 
     .artworks-guide strong {
         font-size: 14px;
     }
 
 
-    /*
-     * 모바일 카드
-     *
-     * 이미지 | 정보 | 삭제
-     *
-     * 대표작품 버튼은
-     * 정보 아래로 위치
-     */
+    /* 작품 카드 */
 
-    .artwork-card {
+    .profile-artworks-page .artwork-card {
         grid-template-columns:
-            90px
+            95px
             minmax(0, 1fr)
-            35px;
+            auto !important;
 
         grid-template-rows:
-            auto
-            auto;
+            1fr !important;
 
-        align-items: center;
+        align-items: center !important;
 
-        gap: 8px 12px;
+        gap: 12px !important;
 
-        min-height: 120px;
+        min-height: 115px !important;
 
-        padding: 10px;
+        padding:
+            10px
+            12px !important;
     }
 
 
     /* 이미지 */
 
-    .artwork-image-area {
-        grid-column: 1;
+    .profile-artworks-page .artwork-image-area {
+        grid-column: 1 !important;
 
-        grid-row:
-            1 /
-            span 2;
+        grid-row: 1 !important;
 
-        width: 90px;
-        height: 90px;
+        width: 95px !important;
+
+        height: 95px !important;
+
+        min-width: 95px !important;
     }
 
 
-    /* 정보 */
+    .profile-artworks-page .artwork-image {
+        width: 95px !important;
 
-    .artwork-info {
-        grid-column: 2;
+        height: 95px !important;
 
-        grid-row: 1;
+        min-width: 95px !important;
 
-        font-size: 13px;
+        min-height: 95px !important;
+
+        max-width: 95px !important;
+
+        max-height: 95px !important;
     }
 
-    .artwork-name {
-        margin-bottom: 2px;
 
-        font-size: 17px;
+    .profile-artworks-page .artwork-no-image {
+        width: 95px !important;
+
+        height: 95px !important;
     }
 
 
-    /* 대표 작품 */
+    /* 작품 정보 */
 
+    .profile-artworks-page .artwork-info {
+        grid-column: 2 !important;
+
+        grid-row: 1 !important;
+
+        font-size: 13px !important;
+    }
+
+
+    .profile-artworks-page .artwork-name {
+        font-size: 17px !important;
+    }
+
+
+    /*
+     * 모바일에서는 대표작품 + 삭제를
+     * 세로로 표시
+     */
+    .profile-artworks-page
     .artwork-representative {
-        grid-column: 2;
+        grid-column: 3 !important;
 
-        grid-row: 2;
+        grid-row: 1 !important;
 
-        justify-content: flex-start;
+        flex-direction: column !important;
+
+        align-items: center !important;
+
+        justify-content: center !important;
+
+        gap: 12px !important;
+
+        min-width: 90px;
+
+        justify-self: end !important;
     }
 
-    .representative-btn {
+
+    .profile-artworks-page .representative-btn {
         min-width: 86px !important;
 
-        height: 32px;
+        height: 32px !important;
 
         padding:
             0
-            10px !important;
+            8px !important;
 
         font-size: 12px !important;
     }
 
 
-    /* 삭제 */
+    .profile-artworks-page .artwork-delete {
+        width: 30px !important;
 
-    .artwork-delete {
-        grid-column: 3;
+        height: 30px !important;
 
-        grid-row:
-            1 /
-            span 2;
+        min-width: 30px !important;
 
-        font-size: 22px;
+        font-size: 20px !important;
     }
 
 
-    /* 추가 */
+    /* 작품 추가 */
 
     .artwork-add-button {
         height: 58px;
@@ -652,18 +1283,24 @@
     }
 
 
+    .artwork-add-button .plus {
+        font-size: 25px;
+    }
+
+
     .artwork-max-text {
         font-size: 13px;
     }
 
 
-    /* 하단 버튼 */
+    /* 이전 다음 */
 
     .bottom-button-area {
         gap: 12px;
 
         margin-top: 30px;
     }
+
 
     .prev-button,
     .next-button {
@@ -672,123 +1309,263 @@
         font-size: 17px !important;
     }
 
+
+    /* 삭제 모달 */
+
+    .prdct-act-delete-modal .modal-dialog {
+        margin:
+            15px
+            auto;
+
+        padding:
+            0
+            15px;
+    }
+
+
+    .prdct-act-delete-modal .modal-body {
+        padding:
+            35px
+            20px
+            24px;
+    }
+
+
+    .delete-modal-title {
+        font-size: 21px;
+    }
+
+
+    .delete-modal-message {
+        font-size: 14px;
+    }
+
 }
 
 
 /* ========================================
-   아주 작은 화면
+   작은 모바일
 ======================================== */
 
-@media (max-width: 420px) {
+@media (max-width: 520px) {
 
-    .artwork-card {
+    .profile-artworks-page .artwork-card {
         grid-template-columns:
-            78px
+            82px
             minmax(0, 1fr)
-            30px;
+            auto !important;
 
-        gap: 8px;
+        gap: 9px !important;
 
-        padding: 9px 7px;
+        padding:
+            9px
+            8px !important;
     }
 
-    .artwork-image-area {
-        width: 78px;
-        height: 78px;
+
+    .profile-artworks-page .artwork-image-area {
+        width: 82px !important;
+
+        height: 82px !important;
+
+        min-width: 82px !important;
     }
 
-    .artwork-name {
-        font-size: 15px;
+
+    .profile-artworks-page .artwork-image {
+        width: 82px !important;
+
+        height: 82px !important;
+
+        min-width: 82px !important;
+
+        min-height: 82px !important;
+
+        max-width: 82px !important;
+
+        max-height: 82px !important;
     }
 
-    .artwork-info {
-        font-size: 12px;
+
+    .profile-artworks-page .artwork-no-image {
+        width: 82px !important;
+
+        height: 82px !important;
     }
 
-    .representative-btn {
+
+    .profile-artworks-page .artwork-name {
+        font-size: 15px !important;
+    }
+
+
+    .profile-artworks-page .artwork-info {
+        font-size: 12px !important;
+    }
+
+
+    .profile-artworks-page
+    .artwork-representative {
+        min-width: 82px;
+
+        gap: 8px !important;
+    }
+
+
+    .profile-artworks-page .representative-btn {
         min-width: 78px !important;
 
-        height: 29px;
+        height: 29px !important;
+
+        padding:
+            0
+            5px !important;
 
         font-size: 11px !important;
     }
 
+
+    .profile-artworks-page .artwork-delete {
+        width: 27px !important;
+
+        height: 27px !important;
+
+        min-width: 27px !important;
+
+        font-size: 18px !important;
+    }
+
 }
+
 
 /* ========================================
-   Drag & Drop
+   아주 작은 모바일
 ======================================== */
 
-/*
- * 카드 전체를 잡아서 이동할 수 있다는 느낌
- */
-.artwork-card {
-    cursor: grab;
+@media (max-width: 420px) {
 
-    user-select: none;
-
-    transition:
-        opacity 0.15s ease,
-        transform 0.15s ease,
-        border-color 0.15s ease,
-        box-shadow 0.15s ease;
-}
-
-.artwork-card:active {
-    cursor: grabbing;
-}
+    .profile-artworks-container {
+        padding:
+            20px
+            12px
+            25px;
+    }
 
 
-/*
- * 현재 잡고 있는 카드
- */
-.artwork-card.dragging {
-    opacity: 0.45;
+    /*
+     * 화면이 너무 작으면
+     * 대표작품 영역을 아래쪽으로 내려
+     * 작품정보 영역을 확보
+     */
+    .profile-artworks-page .artwork-card {
+        grid-template-columns:
+            78px
+            minmax(0, 1fr);
 
-    transform: scale(0.99);
+        grid-template-rows:
+            auto
+            auto !important;
 
-    border-color: #8a62be !important;
-}
+        gap:
+            7px
+            10px !important;
 
-
-/*
- * 현재 이동될 위치
- */
-.artwork-card.drag-over {
-    border-color: #5b249b !important;
-
-    box-shadow:
-        0 0 0 2px
-        rgba(
-            91,
-            36,
-            155,
-            0.1
-        ) !important;
-
-    transform:
-        translateY(2px);
-}
+        padding:
+            9px
+            8px !important;
+    }
 
 
-/*
- * 이미지가 브라우저 자체적으로
- * 따로 drag 되는 것 방지
- */
-.artwork-image {
-    pointer-events: none;
+    .profile-artworks-page .artwork-image-area {
+        grid-column: 1 !important;
 
-    user-select: none;
+        grid-row:
+            1 /
+            span 2 !important;
 
-    -webkit-user-drag: none;
-}
+        width: 78px !important;
+
+        height: 78px !important;
+
+        min-width: 78px !important;
+    }
 
 
-/*
- * 대표작 / 삭제 버튼은
- * 일반 포인터
- */
-.representative-btn,
-.artwork-delete {
-    cursor: pointer;
+    .profile-artworks-page .artwork-image {
+        width: 78px !important;
+
+        height: 78px !important;
+
+        min-width: 78px !important;
+
+        min-height: 78px !important;
+
+        max-width: 78px !important;
+
+        max-height: 78px !important;
+    }
+
+
+    .profile-artworks-page .artwork-no-image {
+        width: 78px !important;
+
+        height: 78px !important;
+    }
+
+
+    .profile-artworks-page .artwork-info {
+        grid-column: 2 !important;
+
+        grid-row: 1 !important;
+
+        font-size: 12px !important;
+    }
+
+
+    .profile-artworks-page .artwork-name {
+        font-size: 15px !important;
+    }
+
+
+    .profile-artworks-page
+    .artwork-representative {
+        grid-column: 2 !important;
+
+        grid-row: 2 !important;
+
+        flex-direction: row !important;
+
+        justify-content: space-between !important;
+
+        align-items: center !important;
+
+        width: 100% !important;
+
+        min-width: 0;
+
+        gap: 8px !important;
+
+        justify-self: stretch !important;
+    }
+
+
+    .profile-artworks-page .representative-btn {
+        min-width: 78px !important;
+
+        height: 29px !important;
+
+        font-size: 11px !important;
+    }
+
+
+    .profile-artworks-page .artwork-delete {
+        width: 26px !important;
+
+        height: 26px !important;
+
+        min-width: 26px !important;
+
+        font-size: 18px !important;
+    }
+
 }

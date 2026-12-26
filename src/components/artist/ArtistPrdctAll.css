@@ -1,0 +1,1402 @@
+/* ========================================
+   전체 화면 Modal
+======================================== */
+
+.apa-container {
+    --apa-primary: #482480;
+    --apa-primary-light: #eee9f5;
+    --apa-primary-hover: #371964;
+    --apa-text: #171717;
+    --apa-sub-text: #34343c;
+    --apa-muted: #80808c;
+    --apa-border: #e6e6eb;
+    --apa-background: #ffffff;
+    --apa-like: #e84a65;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0 !important;
+
+    color: var(--apa-text);
+    background: var(--apa-background);
+
+    overflow: hidden !important;
+}
+
+.apa-container *,
+.apa-container *::before,
+.apa-container *::after {
+    box-sizing: border-box;
+}
+
+.apa-container .modal-dialog {
+    width: 100%;
+    max-width: none;
+
+    height: 100vh;
+    height: 100dvh;
+
+    margin: 0;
+    padding: 0;
+}
+
+.apa-container .modal-content {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    border-radius: 0;
+
+    background: var(--apa-background);
+
+    overflow: hidden;
+}
+
+
+/* ========================================
+   상단 헤더
+======================================== */
+
+.apa-container .apa-header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 100%;
+    min-height: 56px;
+
+    padding: 0 16px;
+
+    border: none;
+
+    background: #ffffff;
+}
+
+.apa-container .apa-title {
+    margin: 0;
+    padding: 0;
+
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    color: var(--apa-text);
+    text-align: center;
+}
+
+
+/* 뒤로가기 버튼 */
+
+.apa-container .apa-back-button {
+    position: absolute;
+
+    top: 50%;
+    left: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+    color: #111111;
+
+    font-size: 24px;
+    text-decoration: none;
+
+    transform: translateY(-50%);
+
+    box-shadow: none;
+}
+
+.apa-container .apa-back-button:hover,
+.apa-container .apa-back-button:active {
+    background: #f5f5f7;
+    color: #111111;
+}
+
+
+/* ========================================
+   본문 스크롤 영역
+======================================== */
+
+.apa-container .apa-body {
+    flex: 1;
+
+    min-height: 0;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0 16px 24px;
+
+    background: #ffffff;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scrollbar-width: none;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+.apa-container .apa-body::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* ========================================
+   작가 프로필 카드
+======================================== */
+
+.apa-artist-card {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 20px;
+
+    width: 100%;
+
+    padding: 16px;
+
+    border: 1px solid var(--apa-border);
+    border-radius: 14px;
+
+    background: #ffffff;
+}
+
+
+/* ========================================
+   작가 프로필 이미지
+======================================== */
+
+.apa-artist-image-box {
+    position: relative;
+
+    flex-shrink: 0;
+
+    width: 88px;
+    height: 88px;
+
+    border-radius: 50%;
+
+    background: #f3f3f6;
+
+    overflow: hidden;
+}
+
+.apa-artist-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.apa-artist-default {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+
+    background: #f1eef6;
+    color: var(--apa-primary);
+
+    font-size: 38px;
+}
+
+
+/* ========================================
+   작가 기본 정보
+======================================== */
+
+.apa-artist-info {
+    flex: 1;
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    text-align: left;
+}
+
+.apa-artist-name {
+    margin-bottom: 5px;
+
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    color: var(--apa-text);
+
+    overflow-wrap: anywhere;
+}
+
+.apa-artist-type {
+    margin-bottom: 5px;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    color: var(--apa-sub-text);
+}
+
+.apa-artist-description {
+    width: 100%;
+
+    margin-bottom: 13px;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    color: var(--apa-sub-text);
+
+    white-space: pre-line;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   작가 작품 수 및 좋아요 수
+======================================== */
+
+.apa-artist-statistics {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-bottom: 14px;
+}
+
+.apa-stat-item {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    color: var(--apa-text);
+
+    white-space: nowrap;
+}
+
+.apa-stat-icon {
+    flex-shrink: 0;
+
+    font-size: 19px;
+
+    color: var(--apa-primary);
+}
+
+.apa-stat-divider {
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    width: 1px;
+    height: 14px;
+
+    background: #cfcfd6;
+}
+
+
+/* ========================================
+   팔로우 영역
+======================================== */
+
+.apa-follow-area {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    width: 100%;
+}
+
+.apa-container .apa-follow-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 96px;
+    height: 36px;
+
+    padding: 0 18px;
+
+    border: 1.5px solid var(--apa-primary);
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: var(--apa-primary);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    box-shadow: none;
+
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.apa-container .apa-follow-button:hover {
+    border-color: var(--apa-primary);
+
+    background: var(--apa-primary-light);
+    color: var(--apa-primary);
+}
+
+.apa-container .apa-follow-button.active,
+.apa-container .apa-follow-button:active {
+    border-color: var(--apa-primary);
+
+    background: var(--apa-primary);
+    color: #ffffff;
+}
+
+.apa-container .apa-follow-button.active:hover {
+    border-color: var(--apa-primary-hover);
+
+    background: var(--apa-primary-hover);
+    color: #ffffff;
+}
+
+.apa-container .apa-follow-button:disabled {
+    opacity: 0.6;
+}
+
+.apa-follower-count {
+    font-size: 14px;
+    font-weight: 400;
+
+    color: var(--apa-text);
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   작품 목록 상단
+======================================== */
+
+.apa-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 16px 4px 10px;
+}
+
+.apa-total-count {
+    font-size: 17px;
+    font-weight: 600;
+
+    color: var(--apa-text);
+
+    white-space: nowrap;
+}
+
+.apa-count-number {
+    font-weight: 700;
+
+    color: var(--apa-primary);
+}
+
+.apa-list-options {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+/* ========================================
+   작품 정렬 Dropdown
+======================================== */
+
+.apa-sort-box {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+}
+
+.apa-container .apa-sort-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    min-width: 94px;
+    height: 36px;
+
+    padding: 0 12px;
+
+    border: 1px solid var(--apa-border);
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: var(--apa-text);
+
+    font-size: 14px;
+    font-weight: 400;
+
+    white-space: nowrap;
+
+    box-shadow: none;
+}
+
+
+/* Bootstrap 기본 화살표 제거 */
+
+.apa-container .apa-sort-toggle::after {
+    display: none;
+}
+
+.apa-container .apa-sort-toggle:hover {
+    border-color: #d5cce5;
+
+    background: #ffffff;
+    color: var(--apa-primary);
+}
+
+.apa-container .apa-sort-toggle.show,
+.apa-container .apa-sort-toggle:active {
+    border-color: var(--apa-primary);
+
+    background: #ffffff;
+    color: var(--apa-primary);
+
+    box-shadow: none;
+}
+
+.apa-container .apa-sort-toggle:focus-visible {
+    border-color: var(--apa-primary);
+
+    box-shadow: 0 0 0 2px rgba(72, 36, 128, 0.12);
+}
+
+
+/* Dropdown 화살표 */
+
+.apa-sort-icon {
+    flex-shrink: 0;
+
+    font-size: 17px;
+
+    color: var(--apa-sub-text);
+
+    transition: transform 0.2s ease;
+}
+
+.apa-sort-toggle.show .apa-sort-icon {
+    transform: rotate(180deg);
+
+    color: var(--apa-primary);
+}
+
+
+/* ========================================
+   Dropdown 메뉴
+======================================== */
+
+.apa-container .apa-sort-menu {
+    min-width: 120px;
+
+    padding: 6px;
+
+    border: 1px solid var(--apa-border);
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+
+    overflow: hidden;
+}
+
+.apa-container .apa-sort-item {
+    display: flex;
+    align-items: center;
+
+    min-height: 38px;
+
+    padding: 8px 12px;
+
+    border-radius: 6px;
+
+    background: transparent;
+    color: var(--apa-text);
+
+    font-size: 14px;
+    font-weight: 400;
+
+    transition: background-color 0.15s ease;
+}
+
+.apa-container .apa-sort-item:hover,
+.apa-container .apa-sort-item:focus {
+    background: #f6f4fa;
+    color: var(--apa-primary);
+}
+
+.apa-container .apa-sort-item.active,
+.apa-container .apa-sort-item:active {
+    background: var(--apa-primary-light);
+    color: var(--apa-primary);
+
+    font-weight: 600;
+}
+
+
+/* ========================================
+   목록형 / 격자형 전환 버튼
+======================================== */
+
+.apa-container .apa-view-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #f0edf5;
+    color: var(--apa-primary);
+
+    font-size: 21px;
+
+    box-shadow: none;
+}
+
+.apa-container .apa-view-button:hover,
+.apa-container .apa-view-button:active {
+    background: #e5ddf2;
+    color: var(--apa-primary);
+}
+
+
+/* ========================================
+   작품 목록 공통
+======================================== */
+
+.apa-prdct-list {
+    width: 100%;
+}
+
+.apa-prdct-item {
+    position: relative;
+
+    min-width: 0;
+
+    border: 1px solid #f0f0f3;
+    border-radius: 12px;
+
+    background: #ffffff;
+
+    overflow: hidden;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.025);
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.apa-prdct-item:hover {
+    border-color: #ded5ec;
+
+    box-shadow: 0 3px 10px rgba(72, 36, 128, 0.06);
+}
+
+
+/* ========================================
+   작품 이미지 영역
+======================================== */
+
+.apa-prdct-image-box {
+    position: relative;
+
+    flex-shrink: 0;
+
+    border-radius: 8px;
+
+    background: #f4f4f6;
+
+    overflow: hidden;
+}
+
+.apa-prdct-image-button {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    border-radius: inherit;
+
+    background: transparent;
+
+    cursor: pointer;
+}
+
+.apa-prdct-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.apa-prdct-default {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    background: #f3f1f7;
+    color: #a49bb5;
+
+    font-size: 30px;
+}
+
+
+/* ========================================
+   작품 정보 클릭 영역
+======================================== */
+
+.apa-prdct-content {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+    color: var(--apa-text);
+
+    font: inherit;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.apa-prdct-content:focus-visible,
+.apa-prdct-image-button:focus-visible {
+    outline: 2px solid var(--apa-primary);
+    outline-offset: -2px;
+}
+
+
+/* ========================================
+   작품 상세 정보
+======================================== */
+
+.apa-prdct-info {
+    flex: 1;
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    gap: 7px;
+
+    text-align: left;
+}
+
+.apa-prdct-title {
+    width: 100%;
+
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    color: var(--apa-text);
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.apa-prdct-technique {
+    width: 100%;
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    color: var(--apa-sub-text);
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.apa-prdct-size {
+    width: 100%;
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    color: var(--apa-sub-text);
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   작품 상세 화살표
+======================================== */
+
+.apa-prdct-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 24px;
+
+    font-size: 17px;
+
+    color: #262239;
+}
+
+
+/* ========================================
+   작품 이미지 내부 좋아요 버튼
+======================================== */
+
+.apa-container .apa-prdct-image-box .apa-like-button {
+    position: absolute;
+
+    top: 3px;
+    right: 3px;
+
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+    color: #ffffff;
+
+    font-size: 22px;
+    line-height: 1;
+
+    text-decoration: none;
+
+    box-shadow: none;
+
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+
+    transition: transform 0.2s ease;
+}
+
+.apa-container .apa-prdct-image-box .apa-like-button:hover {
+    background: transparent;
+    color: #ffffff;
+
+    transform: scale(1.1);
+}
+
+.apa-container .apa-prdct-image-box .apa-like-button.active,
+.apa-container .apa-prdct-image-box .apa-like-button.active:hover {
+    background: transparent;
+    color: var(--apa-like);
+}
+
+.apa-container .apa-prdct-image-box .apa-like-button:disabled {
+    background: transparent;
+
+    opacity: 0.7;
+}
+
+
+/* ========================================
+   목록형 보기
+======================================== */
+
+.apa-list-view {
+    --apa-image-width: 130px;
+    --apa-image-height: 90px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.apa-list-view .apa-prdct-item {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    width: 100%;
+
+    padding: 7px 10px;
+}
+
+.apa-list-view .apa-prdct-image-box {
+    width: var(--apa-image-width);
+    height: var(--apa-image-height);
+
+    border-radius: 8px;
+}
+
+.apa-list-view .apa-prdct-content {
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+
+    min-width: 0;
+    min-height: var(--apa-image-height);
+
+    gap: 12px;
+
+    padding: 0;
+}
+
+
+/* ========================================
+   격자형 보기
+======================================== */
+
+.apa-grid-view {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+.apa-grid-view .apa-prdct-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.apa-grid-view .apa-prdct-image-box {
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    border-radius: 10px 10px 0 0;
+}
+
+.apa-grid-view .apa-prdct-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+
+    padding: 0;
+}
+
+.apa-grid-view .apa-prdct-info {
+    width: 100%;
+
+    gap: 5px;
+
+    padding: 12px;
+}
+
+.apa-grid-view .apa-prdct-title {
+    font-size: 15px;
+}
+
+.apa-grid-view .apa-prdct-technique,
+.apa-grid-view .apa-prdct-size {
+    font-size: 13px;
+}
+
+
+/* ========================================
+   작품이 없는 경우
+======================================== */
+
+.apa-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    min-height: 240px;
+
+    padding: 30px 0;
+
+    color: var(--apa-muted);
+}
+
+.apa-empty svg {
+    font-size: 46px;
+
+    color: #c8c2d5;
+}
+
+.apa-empty span {
+    font-size: 15px;
+}
+
+
+/* ========================================
+   무한 스크롤 감지 영역
+======================================== */
+
+.apa-observer {
+    width: 100%;
+    height: 1px;
+
+    margin: 0;
+    padding: 0;
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   최초 조회 / 추가 조회 로딩
+======================================== */
+
+.apa-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+    min-height: 65px;
+
+    padding: 18px 0;
+
+    color: var(--apa-muted);
+
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.apa-loading .spinner-border {
+    width: 18px;
+    height: 18px;
+
+    border-width: 2px;
+
+    color: var(--apa-primary);
+}
+
+
+/* ========================================
+   작품 조회 오류
+======================================== */
+
+.apa-load-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 24px 0;
+
+    color: var(--apa-muted);
+
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* ========================================
+   다시 시도 버튼
+======================================== */
+
+.apa-container .apa-retry-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 100px;
+    height: 36px;
+
+    padding: 0 18px;
+
+    border: 1px solid var(--apa-primary);
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: var(--apa-primary);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    box-shadow: none;
+}
+
+.apa-container .apa-retry-button:hover,
+.apa-container .apa-retry-button:active {
+    border-color: var(--apa-primary);
+
+    background: var(--apa-primary-light);
+    color: var(--apa-primary);
+}
+
+
+/* ========================================
+   모바일 화면
+======================================== */
+
+@media (max-width: 480px) {
+
+    .apa-container .apa-body {
+        padding: 0 12px 20px;
+    }
+
+    .apa-container .apa-header {
+        min-height: 52px;
+    }
+
+    .apa-container .apa-title {
+        font-size: 18px;
+    }
+
+    .apa-artist-card {
+        gap: 14px;
+
+        padding: 13px;
+    }
+
+    .apa-artist-image-box {
+        width: 72px;
+        height: 72px;
+    }
+
+    .apa-artist-name {
+        font-size: 18px;
+    }
+
+    .apa-artist-type,
+    .apa-artist-description {
+        font-size: 13px;
+    }
+
+    .apa-artist-description {
+        margin-bottom: 10px;
+    }
+
+    .apa-artist-statistics {
+        gap: 10px;
+
+        margin-bottom: 12px;
+    }
+
+    .apa-stat-item {
+        gap: 5px;
+
+        font-size: 13px;
+    }
+
+    .apa-stat-icon {
+        font-size: 17px;
+    }
+
+    .apa-follow-area {
+        gap: 12px;
+    }
+
+    .apa-container .apa-follow-button {
+        min-width: 80px;
+        height: 33px;
+
+        padding: 0 12px;
+
+        font-size: 14px;
+    }
+
+    .apa-follower-count {
+        font-size: 13px;
+    }
+
+    .apa-total-count {
+        font-size: 16px;
+    }
+
+    .apa-list-options {
+        gap: 10px;
+    }
+
+    .apa-container .apa-sort-toggle {
+        min-width: 85px;
+        height: 34px;
+
+        gap: 8px;
+
+        padding: 0 10px;
+
+        font-size: 13px;
+    }
+
+    .apa-sort-icon {
+        font-size: 16px;
+    }
+
+    .apa-container .apa-sort-menu {
+        min-width: 110px;
+    }
+
+    .apa-container .apa-sort-item {
+        min-height: 36px;
+
+        font-size: 13px;
+    }
+
+    .apa-container .apa-view-button {
+        width: 34px;
+        height: 34px;
+
+        font-size: 19px;
+    }
+
+    .apa-list-view {
+        --apa-image-width: 110px;
+        --apa-image-height: 78px;
+    }
+
+    .apa-list-view .apa-prdct-item {
+        gap: 12px;
+
+        padding: 6px 8px;
+    }
+
+    .apa-container .apa-prdct-image-box .apa-like-button {
+        top: 2px;
+        right: 2px;
+
+        width: 30px;
+        height: 30px;
+
+        font-size: 20px;
+    }
+
+    .apa-prdct-info {
+        gap: 5px;
+    }
+
+    .apa-prdct-title {
+        font-size: 15px;
+    }
+
+    .apa-prdct-technique,
+    .apa-prdct-size {
+        font-size: 12px;
+    }
+
+    .apa-prdct-arrow {
+        width: 18px;
+
+        font-size: 15px;
+    }
+
+    .apa-grid-view {
+        gap: 10px;
+    }
+
+    .apa-grid-view .apa-prdct-info {
+        padding: 10px;
+    }
+}
+
+
+/* ========================================
+   소형 모바일 화면
+======================================== */
+
+@media (max-width: 360px) {
+
+    .apa-artist-card {
+        gap: 10px;
+
+        padding: 10px;
+    }
+
+    .apa-artist-image-box {
+        width: 60px;
+        height: 60px;
+    }
+
+    .apa-follow-area {
+        gap: 8px;
+    }
+
+    .apa-follower-count {
+        font-size: 12px;
+    }
+
+    .apa-list-view {
+        --apa-image-width: 92px;
+        --apa-image-height: 72px;
+    }
+
+    .apa-list-view .apa-prdct-item {
+        gap: 9px;
+    }
+
+    .apa-prdct-title {
+        font-size: 14px;
+    }
+}
+
+
+/* ========================================
+   태블릿 및 PC
+======================================== */
+
+@media (min-width: 768px) {
+
+    .apa-container .apa-body {
+        width: 100%;
+        max-width: 900px;
+
+        margin: 0 auto;
+
+        padding: 0 24px 32px;
+    }
+
+    .apa-artist-card {
+        gap: 32px;
+
+        padding: 22px;
+    }
+
+    .apa-artist-image-box {
+        width: 125px;
+        height: 125px;
+    }
+
+    .apa-artist-name {
+        font-size: 25px;
+    }
+
+    .apa-artist-description {
+        font-size: 16px;
+    }
+
+    .apa-list-view {
+        --apa-image-width: 190px;
+        --apa-image-height: 120px;
+    }
+
+    .apa-list-view .apa-prdct-item {
+        gap: 22px;
+    }
+
+    .apa-prdct-title {
+        font-size: 18px;
+    }
+
+    .apa-prdct-technique,
+    .apa-prdct-size {
+        font-size: 15px;
+    }
+
+    .apa-grid-view {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        gap: 18px;
+    }
+}
+
+.apa-follow-error {
+    width: 100%;
+
+    margin-top: 8px;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    color: #dc3545;
+
+    text-align: left;
+    overflow-wrap: anywhere;
+}

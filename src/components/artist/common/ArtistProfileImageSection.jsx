@@ -17,6 +17,7 @@ export default function ArtistProfileImageSection({writrImageNo, writrImageFile,
                             existingFileUrl={writrImageNo ?? ""} //서버에서 받은 파일 정보 (api/file/파일번호/순번)
                             fileNo={writrImageFile?.fileNo ?? ""} //파일번호
                             onChange={handleWritrFileNo}
+                            circle="true"
                         />
                     </Col>
                     <Col md={8}>
